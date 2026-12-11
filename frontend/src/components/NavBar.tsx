@@ -158,11 +158,14 @@ export default function NavBar() {
               onClick={() => setMenuOpen(!menuOpen)}
               className="nav-box rounded-lg border p-2 transition-colors md:hidden"
               title="Menú"
+              aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
             >
               {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
-            <button onClick={() => setOpenSearch(true)} className="nav-box flex items-center gap-1.5 rounded-full border bg-muted px-3 py-1.5 text-sm transition-colors">
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+            <button type="button" aria-label="Buscar" onClick={() => setOpenSearch(true)} className="nav-box flex items-center gap-1.5 rounded-full border bg-muted px-3 py-1.5 text-sm transition-colors">
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
               <span className="hidden lg:inline">Buscar</span>
               <kbd className="hidden xl:inline-flex ml-1 items-center gap-0.5 rounded border border-input bg-white px-1.5 text-[10px] text-muted-foreground">Ctrl+K</kbd>
             </button>
@@ -192,7 +195,7 @@ export default function NavBar() {
 
         {/* Menú móvil */}
         {menuOpen && (
-          <div className="border-t px-4 py-3 md:hidden">
+          <div id="mobile-nav" className="border-t px-4 py-3 md:hidden">
             <div className="grid gap-1">
               {[
                 { href: "/categoria/hostales", label: "Hospedaje" },
