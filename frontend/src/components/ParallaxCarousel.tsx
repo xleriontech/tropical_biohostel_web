@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
 
@@ -15,106 +15,128 @@ interface ParallaxConfig {
 }
 
 const FALLBACK_IMAGES: ParallaxImage[] = [
-  { url: "/fotos/BioHostel10.jpg", alt: "Cosmic Bungalow — cama y mándala" },
-  { url: "/fotos/BioHostel2.jpg", alt: "Pileta natural al aire libre" },
-  { url: "/fotos/BioHostel9.jpg", alt: "Habitación con mándalas" },
-  { url: "/fotos/BioHostel6.jpg", alt: "Rincón de descanso artesanal" },
-  { url: "/fotos/BioHostel5.jpg", alt: "Interior en bambú de Cosmic Bungalow" },
+  { url: "/fotos/BioHostel10.webp", alt: "Cosmic Bungalow - cama y mándala" },
+  { url: "/fotos/BioHostel2.webp", alt: "Pileta natural al aire libre" },
+  { url: "/fotos/BioHostel9.webp", alt: "Habitación con mándalas" },
+  { url: "/fotos/BioHostel6.webp", alt: "Rincón de descanso artesanal" },
+  { url: "/fotos/BioHostel5.webp", alt: "Interior en bambú de Cosmic Bungalow" },
 ];
 
 export default function ParallaxCarousel() {
   const [images, setImages] = useState<ParallaxImage[]>(FALLBACK_IMAGES);
-  const [interval, setInterval_] = useState(5);
+  const [intervalSec, setIntervalSec] = useState(5);
   const [transitionMode, setTransitionMode] = useState<"fade" | "slide" | "zoom">("fade");
   const [transitionDuration, setTransitionDuration] = useState(600);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
-  const [offsetY, setOffsetY] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api"}/config/parallax`)
       .then((res) => res.json())
       .then((data: ParallaxConfig) => {
         if (data.images && data.images.length > 0) setImages(data.images);
-        if (data.intervalSeconds) setInterval_(data.intervalSeconds);
+        if (data.intervalSeconds) setIntervalSec(data.intervalSeconds);
         if (data.transitionMode) setTransitionMode(data.transitionMode);
         if (data.transitionDuration) setTransitionDuration(data.transitionDuration);
       })
       .catch(() => {});
   }, []);
 
+  // Parallax suave por DOM (sin re-render en scroll)
   useEffect(() => {
-    const handleScroll = () => setOffsetY(window.scrollY);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const update = () => {
+      rafRef.current = null;
+      if (!parallaxRef.current) return;
+      const y = window.scrollY * 0.35;
+      parallaxRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
+    };
+    const onScroll = () => {
+      if (rafRef.current !== null) return;
+      rafRef.current = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
   const advance = useCallback(() => {
-    setPrevIndex(currentIndex);
-    setCurrentIndex((prev) => (prev + 1) % images.length);
-  }, [currentIndex, images.length]);
+    setCurrentIndex((prev) => {
+      setPrevIndex(prev);
+      return (prev + 1) % images.length;
+    });
+  }, [images.length]);
 
   useEffect(() => {
     if (images.length <= 1) return;
-    const timer = setInterval(advance, interval * 1000);
+    const timer = setInterval(advance, intervalSec * 1000);
     return () => clearInterval(timer);
-  }, [images.length, interval, advance]);
+  }, [images.length, intervalSec, advance]);
+
+  useEffect(() => {
+    if (prevIndex === null) return;
+    const t = setTimeout(() => setPrevIndex(null), transitionDuration + 50);
+    return () => clearTimeout(t);
+  }, [prevIndex, transitionDuration]);
 
   const dur = transitionDuration;
-  const parY = offsetY * 0.4;
 
   return (
-    <div ref={containerRef} className="absolute inset-0 overflow-hidden">
-      {images.map((img, i) => {
-        const isCurrent = i === currentIndex;
-        const isPrev = i === prevIndex;
+    <div className="absolute inset-0 overflow-hidden">
+      <div
+        ref={parallaxRef}
+        className="absolute inset-0"
+        style={{ willChange: "transform", transform: "translate3d(0,0,0)" }}
+      >
+        {images.map((img, i) => {
+          const isCurrent = i === currentIndex;
+          const isPrev = i === prevIndex;
+          const visible = isCurrent || isPrev;
 
-        let style: React.CSSProperties = {
-          position: "absolute",
-          inset: 0,
-          willChange: "transform, opacity",
-        };
-
-        if (transitionMode === "slide") {
-          const txPrev = isPrev ? "-30%" : "0%";
-          const txCurr = isCurrent ? "0%" : isPrev ? "-30%" : "30%";
-          style = {
-            ...style,
-            opacity: isCurrent || isPrev ? 1 : 0,
-            transform: `translateX(${isCurrent ? txCurr : isPrev ? txPrev : "30%"}) translateY(${parY}px) scale(1.1)`,
-            transition: isCurrent || isPrev ? `transform ${dur}ms ease-in-out, opacity ${dur}ms ease-in-out` : "none",
-            zIndex: isCurrent ? 2 : isPrev ? 1 : 0,
-          };
-        } else if (transitionMode === "zoom") {
-          style = {
-            ...style,
-            opacity: isCurrent ? 1 : isPrev ? 0 : 0,
-            transform: `translateY(${parY}px) scale(${isCurrent ? 1.1 : isPrev ? 1.4 : 1.1})`,
-            transition: `transform ${dur}ms ease-out, opacity ${dur * 0.6}ms ease-in-out`,
-            zIndex: isCurrent ? 2 : 1,
-          };
-        } else {
-          // fade
-          style = {
-            ...style,
+          let style: React.CSSProperties = {
+            position: "absolute",
+            inset: "-6% 0",
             opacity: isCurrent ? 1 : 0,
-            transform: `translateY(${parY}px) scale(1.1)`,
+            transform: "scale(1.08)",
             transition: `opacity ${dur}ms ease-in-out`,
-            zIndex: isCurrent ? 2 : 1,
+            zIndex: isCurrent ? 2 : isPrev ? 1 : 0,
+            willChange: visible ? "opacity, transform" : "auto",
           };
-        }
 
-        return (
-          <div key={i} style={style}>
-            <img
-              src={img.url}
-              alt={img.alt || `Fondo ${i + 1}`}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        );
-      })}
+          if (transitionMode === "slide") {
+            style = {
+              ...style,
+              opacity: visible ? 1 : 0,
+              transform: `translate3d(${isCurrent ? "0%" : isPrev ? "-18%" : "18%"}, 0, 0) scale(1.08)`,
+              transition: visible ? `transform ${dur}ms ease-in-out, opacity ${dur}ms ease-in-out` : "none",
+            };
+          } else if (transitionMode === "zoom") {
+            style = {
+              ...style,
+              opacity: isCurrent ? 1 : 0,
+              transform: `scale(${isCurrent ? 1.08 : isPrev ? 1.18 : 1.08})`,
+              transition: visible ? `transform ${dur}ms ease-out, opacity ${Math.round(dur * 0.8)}ms ease-in-out` : "none",
+            };
+          }
+
+          return (
+            <div key={i} style={style} aria-hidden={!isCurrent}>
+              <img
+                src={img.url}
+                alt={img.alt || `Fondo ${i + 1}`}
+                className="h-full w-full object-cover"
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                decoding={i === 0 ? "sync" : "async"}
+              />
+            </div>
+          );
+        })}
+      </div>
       <div className="absolute inset-0 bg-black/40" />
     </div>
   );
