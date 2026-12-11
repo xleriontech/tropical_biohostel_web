@@ -869,6 +869,194 @@ final class Handlers
         }
     }
 
+    public function ragListarDocumentos(): void
+    {
+        $this->safe(function () {
+            $this->ragEnsureTables();
+            $rows = $this->pdo()->query("SELECT id,titulo,fuente,tipo,estado,created_at,updated_at, LENGTH(contenido) AS contenido_len FROM rag_documentos ORDER BY updated_at DESC")->fetchAll() ?: [];
+            $out = [];
+            foreach ($rows as $r) {
+                $stmt = $this->pdo()->prepare("SELECT COUNT(*) AS n FROM rag_chunks WHERE documento_id = ?");
+                $stmt->execute([$r['id']]);
+                $n = (int)(($stmt->fetch()['n'] ?? 0));
+                $out[] = [
+                    'id'=>$r['id'], 'titulo'=>$r['titulo'], 'fuente'=>$r['fuente'], 'tipo'=>$r['tipo'],
+                    'estado'=>$r['estado'], 'totalChunks'=>$n, 'createdAt'=>$r['created_at'], 'updatedAt'=>$r['updated_at'],
+                ];
+            }
+            Response::json($out);
+        });
+    }
+
+    public function ragCrearDocumento(): void
+    {
+        $this->safe(function () {
+            $this->ragEnsureTables();
+            $body = $this->body();
+            $titulo = trim((string)($body['titulo'] ?? 'Documento'));
+            $contenido = trim((string)($body['contenido'] ?? ''));
+            $fuente = trim((string)($body['fuente'] ?? 'manual'));
+            $tipo = trim((string)($body['tipo'] ?? 'txt'));
+            if ($contenido === '') { Response::json(['error'=>'contenido requerido'], 400); return; }
+            $id = $this->uuid();
+            $stmt = $this->pdo()->prepare("INSERT INTO rag_documentos (id,titulo,fuente,tipo,estado,contenido) VALUES (?,?,?,?, 'LISTO', ?)");
+            $stmt->execute([$id,$titulo,$fuente,$tipo,$contenido]);
+            $this->ragIndexarDocumento($id, $contenido);
+            Response::json(['ok'=>true,'id'=>$id]);
+        });
+    }
+
+    public function ragEliminarDocumento(): void
+    {
+        $this->safe(function () {
+            $this->ragEnsureTables();
+            $id = trim((string)($this->params['id'] ?? ''));
+            if ($id === '') { Response::json(['error'=>'id requerido'], 400); return; }
+            $stmt = $this->pdo()->prepare("DELETE FROM rag_chunks WHERE documento_id = ?");
+            $stmt->execute([$id]);
+            $stmt = $this->pdo()->prepare("DELETE FROM rag_documentos WHERE id = ?");
+            $stmt->execute([$id]);
+            Response::json(['ok'=>true]);
+        });
+    }
+
+    private function ragIndexarDocumento(string $documentoId, string $contenido): void
+    {
+        $this->ragEnsureTables();
+        $stmt = $this->pdo()->prepare("DELETE FROM rag_chunks WHERE documento_id = ?");
+        $stmt->execute([$documentoId]);
+        $partes = $this->ragDividir($contenido);
+        $orden = 0;
+        $ins = $this->pdo()->prepare("INSERT INTO rag_chunks (id,documento_id,orden,contenido) VALUES (?,?,?,?)");
+        foreach ($partes as $parte) {
+            $ins->execute([$this->uuid(), $documentoId, $orden++, $parte]);
+        }
+    }
+
+    private function ragDividir(string $texto): array
+    {
+        $limpio = trim(preg_replace("/\r/", '', $texto));
+        $limpio = preg_replace("/\n{3,}/", "\n\n", $limpio);
+        if ($limpio === '') return [];
+        $paras = preg_split("/\n\s*\n/", $limpio) ?: [];
+        $chunks = [];
+        $actual = '';
+        $tam = 900; $solape = 120;
+        $volcar = function() use (&$chunks, &$actual) {
+            $t = trim($actual);
+            if ($t !== '') $chunks[] = $t;
+            $actual = '';
+        };
+        foreach ($paras as $p) {
+            $par = trim($p);
+            if ($par === '') continue;
+            if (mb_strlen($actual . "\n\n" . $par) <= $tam) {
+                $actual = $actual !== '' ? $actual . "\n\n" . $par : $par;
+            } else {
+                if ($actual !== '') {
+                    $cola = mb_substr($actual, -$solape);
+                    $volcar();
+                    $actual = $cola;
+                }
+                if (mb_strlen($par) <= $tam) {
+                    $actual = $actual !== '' ? $actual . "\n\n" . $par : $par;
+                } else {
+                    $frases = preg_split('/(?<=[.!?])\s+/u', $par) ?: [$par];
+                    foreach ($frases as $f) {
+                        if (mb_strlen($actual . ' ' . $f) <= $tam) {
+                            $actual = $actual !== '' ? $actual . ' ' . $f : $f;
+                        } else {
+                            $volcar();
+                            $actual = $f;
+                        }
+                    }
+                }
+            }
+        }
+        $t = trim($actual); if ($t !== '') $chunks[] = $t;
+        return array_values(array_filter($chunks, fn($c) => mb_strlen($c) > 40));
+    }
+
+    private function ragEnsureTables(): void
+    {
+        try {
+            $this->pdo()->exec("CREATE TABLE IF NOT EXISTS rag_documentos (
+                id VARCHAR(36) PRIMARY KEY,
+                titulo VARCHAR(255) NOT NULL,
+                fuente VARCHAR(255) DEFAULT 'manual',
+                tipo VARCHAR(50) DEFAULT 'txt',
+                estado VARCHAR(30) DEFAULT 'LISTO',
+                contenido LONGTEXT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+            $this->pdo()->exec("CREATE TABLE IF NOT EXISTS rag_chunks (
+                id VARCHAR(36) PRIMARY KEY,
+                documento_id VARCHAR(36) NOT NULL,
+                orden INT NOT NULL DEFAULT 0,
+                contenido TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                INDEX idx_rag_chunks_doc (documento_id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        } catch (Throwable $e) { /* silencioso */ }
+    }
+
+    private function ragTerminos(string $texto): array
+    {
+        $stop = ['que','con','para','como','porque','donde','cuando','cuanto','cuanta','cuantos','cuantas','cual','cuales','quien','quienes','tiene','tienen','hay','esta','este','estos','estas','son','hace','hacen','puede','pueden','algo','alla','aqui','cada','entre','desde','hasta','sobre','tambien','eres','hola','buenas','quiero','saber'];
+        $t = mb_strtolower($texto);
+        $t = strtr($t, ['á'=>'a','é'=>'e','í'=>'i','ó'=>'o','ú'=>'u','ñ'=>'n','ü'=>'u']);
+        $parts = preg_split('/[^a-z0-9]+/u', $t) ?: [];
+        $out = [];
+        foreach ($parts as $w) {
+            $w = trim($w);
+            if (mb_strlen($w) > 3 && !in_array($w, $stop, true)) $out[] = $w;
+        }
+        $out = array_values(array_unique($out));
+        return array_slice($out, 0, 8);
+    }
+
+    private function ragBuscar(string $query, int $k = 4): array
+    {
+        $q = trim(mb_substr($query, 0, 500));
+        if ($q === '') return [];
+        $this->ragEnsureTables();
+        $terms = $this->ragTerminos($q);
+        if (!$terms) return [];
+        try {
+            $where = [];
+            $params = [];
+            foreach ($terms as $t) {
+                $where[] = 'c.contenido LIKE ?';
+                $params[] = '%' . $t . '%';
+            }
+            $sql = "SELECT c.id, c.documento_id, d.titulo, c.contenido
+                    FROM rag_chunks c
+                    JOIN rag_documentos d ON d.id = c.documento_id
+                    WHERE d.estado = 'LISTO' AND (" . implode(' OR ', $where) . ")
+                    LIMIT 50";
+            $stmt = $this->pdo()->prepare($sql);
+            $stmt->execute($params);
+            $rows = $stmt->fetchAll() ?: [];
+            $scored = [];
+            foreach ($rows as $r) {
+                $hay = strtr(mb_strtolower((string)$r['contenido']), ['á'=>'a','é'=>'e','í'=>'i','ó'=>'o','ú'=>'u','ñ'=>'n','ü'=>'u']);
+                $score = 0;
+                foreach ($terms as $t) { if (strpos($hay, $t) !== false) $score++; }
+                $scored[] = [
+                    'documentoId' => $r['documento_id'],
+                    'documentoTitulo' => $r['titulo'],
+                    'contenido' => mb_substr((string)$r['contenido'], 0, 1200),
+                    'score' => $score,
+                ];
+            }
+            usort($scored, fn($a,$b) => $b['score'] <=> $a['score']);
+            return array_slice($scored, 0, max(1, min(8, $k)));
+        } catch (Throwable $e) {
+            return [];
+        }
+    }
+
     private function chatAiReply(string $msg, string $sessionId): ?array
     {
         if (!$this->chatAiEnabled()) return null;
@@ -880,6 +1068,18 @@ final class Handlers
         $catalog = $this->chatPropertyContext();
 
         $system .= "\n\nCatálogo actual de Tropical Biohostel:\n" . $catalog;
+        $contextoRag = '';
+        try {
+            $frags = $this->ragBuscar($msg, 4);
+            if ($frags) {
+                $lines = [];
+                foreach ($frags as $i => $f) {
+                    $lines[] = '[' . ($i+1) . '] (' . $f['documentoTitulo'] . '): ' . $f['contenido'];
+                }
+                $contextoRag = "\n\nCONTEXTO DE LA BASE DE CONOCIMIENTO (responde FIEL a este contenido, sin inventar ni contradecirlo; si el usuario pregunta algo cubierto aquí, usa esta información tal como es):\n" . implode("\n", $lines);
+            }
+        } catch (Throwable $e) { $contextoRag = ''; }
+        $system .= $contextoRag;
         $system .= "\n\nResponde en texto corto y útil. Si recomiendas opciones, menciona sus nombres exactos. Al final no incluyas JSON.";
         $system .= "\nContacto: WhatsApp +57 320 907 9174, reservas@tropicalbiohostel.com, hola@tropicalbiohostel.com, luna@tropicalbiohostel.com.";
         $system .= "\nRNT (Registro Nacional de Turismo) de Tropical Biohostel: 52552. Está visible en el pie de página (footer) del sitio web https://tropicalbiohostel.com/. Si el usuario pregunta por el RNT, indícalo claramente y dile dónde verlo.";
@@ -992,6 +1192,29 @@ final class Handlers
                     Response::json($ai);
                     return;
                 }
+            }
+
+            // Fallback RAG (sin IA): responder fiel al contenido de la base de conocimiento
+            if ($msgRaw !== '' && !preg_match('/\brnt\b|registro nacional|registro nacional de turismo/i', $msgRaw)) {
+                try {
+                    $frags = $this->ragBuscar($msgRaw, 1);
+                    if (!empty($frags)) {
+                        $f = $frags[0];
+                        $contenido = trim((string)($f['contenido'] ?? ''));
+                        if ($contenido !== '') {
+                            $reply = mb_substr($contenido, 0, 700);
+                            if (mb_strlen($contenido) > 700) $reply .= '...';
+                            $reply .= "\n\nFuente: " . (string)($f['documentoTitulo'] ?? 'Base de conocimiento');
+                            Response::json([
+                                'reply' => $reply,
+                                'sugerencias' => ['Hospedaje', 'Experiencias', 'Contacto', 'Reservar por WhatsApp'],
+                                'sessionId' => $sessionId,
+                                'propiedades' => [],
+                            ]);
+                            return;
+                        }
+                    }
+                } catch (Throwable $e) { /* seguir con reglas */ }
             }
 
             $reply = "Gracias por escribirnos. Puedo ayudarte con información general del Tropical Biohostel. Para atención personalizada, escríbenos por WhatsApp al +57 320 907 9174 o al correo reservas@tropicalbiohostel.com.";
