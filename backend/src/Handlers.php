@@ -882,6 +882,7 @@ final class Handlers
         $system .= "\n\nCatálogo actual de Tropical Biohostel:\n" . $catalog;
         $system .= "\n\nResponde en texto corto y útil. Si recomiendas opciones, menciona sus nombres exactos. Al final no incluyas JSON.";
         $system .= "\nContacto: WhatsApp +57 320 907 9174, reservas@tropicalbiohostel.com, hola@tropicalbiohostel.com, luna@tropicalbiohostel.com.";
+        $system .= "\nRNT (Registro Nacional de Turismo) de Tropical Biohostel: 52552. Está visible en el pie de página (footer) del sitio web https://tropicalbiohostel.com/. Si el usuario pregunta por el RNT, indícalo claramente y dile dónde verlo.";
 
         $payload = [
             'model' => $model,
@@ -1042,6 +1043,9 @@ final class Handlers
                 } elseif (preg_match('/contact|whatsapp|correo|email|telefono|llamar/', $msg)) {
                     $reply = "Puedes contactarnos por WhatsApp al +57 320 907 9174, por reservas@tropicalbiohostel.com, hola@tropicalbiohostel.com o luna@tropicalbiohostel.com.";
                     $sugerencias = ['Reservar por WhatsApp', 'Ver hospedaje', 'Donar'];
+                } elseif (preg_match('/\brnt\b|registro nacional|registro nacional de turismo/', $msg)) {
+                    $reply = "El RNT (Registro Nacional de Turismo) de Tropical Biohostel es 52552. Lo puedes ver en el pie de página (footer) de nuestro sitio web: https://tropicalbiohostel.com/.";
+                    $sugerencias = ['Ver hospedaje', 'Contacto', 'Reservar por WhatsApp'];
                 } elseif (preg_match('/hola|buen|gracias|hey/', $msg)) {
                     $reply = "¡Hola! 🌿 Soy Nati. Con gusto te oriento. ¿Te interesa hospedaje, experiencias, donaciones o reservas?";
                     $sugerencias = ['Hospedaje', 'Experiencias', 'Donar', 'Reservar por WhatsApp'];
