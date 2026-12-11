@@ -15,7 +15,7 @@
  * borra las cachés de versiones anteriores.
  */
 
-const VERSION = "v12";
+const VERSION = "v15";
 const CACHE_SHELL = `tb-shell-${VERSION}`;
 const CACHE_ESTATICOS = `tb-estaticos-${VERSION}`;
 const CACHE_PAGINAS = `tb-paginas-${VERSION}`;
@@ -132,7 +132,31 @@ async function navegacion(request) {
     // Sin conexión: se sirve el respaldo.
   }
 
-  if (respuesta && respuesta.ok) {
+  // Las peticiones de navegación usan redirect:"manual"; si el servidor
+  // responde 301/302 (p. ej. /ruta -> /ruta/), el fetch devuelve
+  // opaqueredirect. Reintentamos con una petición normal que sí sigue la
+  // redirección para no caer al respaldo/home.
+  if (respuesta && respuesta.type === "opaqueredirect") {
+    try {
+      respuesta = await fetch(request.url, { cache: "no-store", redirect: "follow" });
+    } catch {
+      respuesta = null;
+    }
+  }
+
+  // Si el navegador siguio un redirect (p. ej. /ruta -> /ruta/), la respuesta
+  // queda marcada como redirected=true. Devolverla a una peticion de navegacion
+  // (redirect "manual") provoca error en FetchEvent; se devuelve copia limpia.
+  if (respuesta && respuesta.redirected && respuesta.ok) {
+    const body = await respuesta.clone().blob();
+    respuesta = new Response(body, {
+      status: respuesta.status,
+      statusText: respuesta.statusText,
+      headers: respuesta.headers,
+    });
+  }
+
+  if (respuesta && respuesta.status === 200) {
     const cache = await caches.open(CACHE_PAGINAS);
     cache.put(request, respuesta.clone());
     return respuesta;
@@ -158,7 +182,7 @@ async function cachePrimero(request, nombreCache) {
     if (guardada) return guardada;
     try {
       const respuesta = await fetch(request);
-      if (respuesta && respuesta.ok) cache.put(request, respuesta.clone());
+      if (respuesta && respuesta.status === 200) cache.put(request, respuesta.clone());
       return respuesta;
     } catch {
       return Response.error();
@@ -167,7 +191,7 @@ async function cachePrimero(request, nombreCache) {
 
   const red = fetch(request)
     .then((respuesta) => {
-      if (respuesta && respuesta.ok) cache.put(request, respuesta.clone());
+      if (respuesta && respuesta.status === 200) cache.put(request, respuesta.clone());
       return respuesta;
     })
     .catch(() => guardada || Response.error());
@@ -185,7 +209,7 @@ async function redPrimero(request, nombreCache) {
     // Sin conexión: se sirve el respaldo.
   }
 
-  if (respuesta && (respuesta.ok || respuesta.type === "opaque")) {
+  if (respuesta && (respuesta.status === 200 || respuesta.type === "opaque")) {
     const cache = await caches.open(nombreCache);
     cache.put(request, respuesta.clone());
     return respuesta;

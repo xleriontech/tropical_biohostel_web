@@ -139,7 +139,7 @@ export default function AdminAdsPage() {
           <div className="w-full max-w-2xl rounded-2xl border bg-white p-6 shadow-xl max-h-[90vh] overflow-y-auto">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-lg font-semibold">{editing ? "Editar Anuncio" : "Nuevo Anuncio"}</h2>
-              <button onClick={() => { setShowForm(false); setEditing(null); }} className="text-muted-foreground hover:text-foreground text-xl leading-none">&times;</button>
+              <button type="button" aria-label="Cerrar" onClick={() => { setShowForm(false); setEditing(null); }} className="text-muted-foreground hover:text-foreground text-xl leading-none">&times;</button>
             </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">

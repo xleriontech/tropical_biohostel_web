@@ -1,0 +1,12 @@
+User-Agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /finca/
+Disallow: /offline/
+Disallow: /api/
+Disallow: /guardados/
+Disallow: /search/
+
+Host: https://tropicalbiohostel.com
+Sitemap: https://tropicalbiohostel.com/sitemap.xml

@@ -1,0 +1,6 @@
+﻿Despliegue producción - Tropical Biohostel
+Generado: 2026-12-10 19:00:08
+Origen: frontend/out (build con NEXT_PUBLIC_API_URL=https://api.tropicalbiohostel.com/api)
+Incluye: SEO/performance (LCP sin overlay inicial, lazy widgets), ARD manifest, SW fix 206, búsqueda inteligente con fallback de opciones cercanas Tropical, endpoint monitoreo /api/health.json y /api/health.php.
+Subir TODO el contenido de esta carpeta al hosting (raíz del sitio).
+NO subir .env.local ni archivos del repo.

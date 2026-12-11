@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <title>Textura Barro - Tropical Biohostel</title>
+  <defs>
+    <radialGradient id="clay" cx="30%" cy="40%" r="70%"><stop offset="0%" stop-color="#3A2F28"/><stop offset="100%" stop-color="#2A241E"/></radialGradient>
+    <radialGradient id="warm" cx="30%" cy="40%" r="50%"><stop offset="0%" stop-color="#E8A94A" stop-opacity="0.12"/><stop offset="100%" stop-color="#E8A94A" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#clay)"/>
+  <rect width="800" height="800" fill="url(#warm)"/>
+</svg>

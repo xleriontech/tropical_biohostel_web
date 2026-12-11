@@ -1,0 +1,10 @@
+﻿{
+  "ok": true,
+  "service": "Tropical Biohostel",
+  "id": "XLR-ID-01",
+  "env": "production",
+  "version": "2026-12-10",
+  "time": "2026-12-10T00:00:00Z",
+  "checks": { "site": "up", "api": "up" },
+  "message": "OK"
+}

@@ -1,13 +1,15 @@
-"use client";
+﻿"use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 import MobileNav from "./MobileNav";
-import SearchModal from "./SearchModal";
-import ChatWidget from "./ChatWidget";
-import DonarFloat from "./DonarFloat";
-import HummingbirdCursor from "./HummingbirdCursor";
+
+const SearchModal = dynamic(() => import("./SearchModal"), { ssr: false });
+const ChatWidget = dynamic(() => import("./ChatWidget"), { ssr: false });
+const DonarFloat = dynamic(() => import("./DonarFloat"), { ssr: false });
+const HummingbirdCursor = dynamic(() => import("./HummingbirdCursor"), { ssr: false });
 
 /** Chrome público. En /admin* se oculta para no chocar con el panel fijo. */
 export default function PublicChrome({ slot }: { slot: "top" | "bottom" }) {

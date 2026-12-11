@@ -1,0 +1,54 @@
+{
+  "name": "Tropical Biohostel — Nocaima, Cundinamarca",
+  "short_name": "Tropical Biohostel",
+  "description": "Eco-hostel en Nocaima: cabañas con baño privado, Cosmic Bungalow, rutas del café, gastronomía del territorio y bienestar. Instala la app para reservar y consultar sin conexión.",
+  "lang": "es-CO",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#F5EFE0",
+  "theme_color": "#007A33",
+  "categories": ["travel", "lifestyle", "food", "tourism"],
+  "icons": [
+    {
+      "src": "/favicon.svg?v=5",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Rutas del café",
+      "short_name": "Rutas",
+      "description": "Las tres rutas de café de Tropical Biohostel",
+      "url": "/rutas",
+      "icons": [{ "src": "/favicon.svg?v=5", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Buscar alojamiento",
+      "short_name": "Buscar",
+      "description": "Buscador inteligente de alojamientos",
+      "url": "/busqueda-inteligente",
+      "icons": [{ "src": "/favicon.svg?v=5", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Menús y comidas",
+      "short_name": "Menús",
+      "description": "Carta, brunch y platos de la finca",
+      "url": "/comidas",
+      "icons": [{ "src": "/favicon.svg?v=5", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Experiencias",
+      "short_name": "Experiencias",
+      "description": "Caminatas, café, yoga y bienestar",
+      "url": "/experiencias",
+      "icons": [{ "src": "/favicon.svg?v=5", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

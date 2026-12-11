@@ -42,13 +42,14 @@ export default function RouteLoader() {
   const pathname = usePathname();
   // Arranca visible: en la primera carga el logo entra mientras la página
   // termina de cargar (sin parpadeo en el HTML del servidor).
-  const [fase, setFase] = useState<Fase>("entrando");
+  // No bloquear el primer paint (LCP): el loader solo aparece en navegación entre secciones.
+  const [fase, setFase] = useState<Fase>("idle");
   const [progreso, setProgreso] = useState(0);
   const [frase, setFrase] = useState(0);
 
   // Espejo síncrono de `fase` para que los temporizadores programados
   // (load, navegación, seguridad) no reabran el loader cuando ya cerró.
-  const faseRef = useRef<Fase>("entrando");
+  const faseRef = useRef<Fase>("idle");
   const cambiarFase = (f: Fase) => {
     faseRef.current = f;
     setFase(f);
@@ -83,10 +84,17 @@ export default function RouteLoader() {
     const alListo = () => cerrar(MINIMO_INICIAL);
     if (document.readyState === "complete") alListo();
     else window.addEventListener("load", alListo, { once: true });
+    // Seguridad: si la carga inicial se atasca, retirar el overlay.
+    seguroRef.current = setTimeout(() => {
+      if (faseRef.current !== "entrando") return;
+      cambiarFase("idle");
+      setProgreso(0);
+    }, SEGURIDAD);
 
     return () => {
       window.removeEventListener("load", alListo);
       if (ocultarRef.current) clearTimeout(ocultarRef.current);
+      if (seguroRef.current) clearTimeout(seguroRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -128,7 +136,6 @@ export default function RouteLoader() {
     document.addEventListener("click", onClick, true);
     return () => {
       document.removeEventListener("click", onClick, true);
-      if (seguroRef.current) clearTimeout(seguroRef.current);
     };
   }, [pathname]);
 

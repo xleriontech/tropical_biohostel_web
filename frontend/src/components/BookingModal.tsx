@@ -161,7 +161,7 @@ export default function BookingModal({
       <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-bold">Reservar</h2>
-          <button onClick={onClose} className="text-2xl leading-none text-muted-foreground hover:text-foreground">&times;</button>
+          <button type="button" onClick={onClose} className="text-2xl leading-none text-muted-foreground hover:text-foreground" aria-label="Cerrar">&times;</button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3">

@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fuente manuscrita/hand usada por el manual de imagen (Caveat) para toques creativos */
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap");
-
 :root {
   --background: 43 50% 92%;
   --foreground: 27 33% 11%;
@@ -226,7 +223,7 @@
 
 /* Tipografía manuscrita/hand para toques creativos del manual (Caveat) */
 .font-hand {
-  font-family: "Caveat", cursive, var(--font-nido-serif), Georgia, serif;
+  font-family: var(--font-hand), "Caveat", cursive, var(--font-nido-serif), Georgia, serif;
   font-weight: 400;
 }
 

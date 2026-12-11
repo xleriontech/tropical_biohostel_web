@@ -164,10 +164,16 @@ export default function AdCarousel({ placement, className = "" }: { placement: s
   return (
     <div className={`relative overflow-hidden rounded-2xl border bg-gradient-to-br from-card to-secondary/30 shadow-sm ${className}`}>
       {/* Dots */}
-      <div className="flex gap-1 absolute top-3 left-3 z-10">
+      <div className="flex gap-1 absolute top-3 left-3 z-10" aria-label="Indicadores de anuncio">
         {ads.map((_, i) => (
-          <button key={i} onClick={() => { setCurrent(i); setProgress(100); hasTracked.current = false; }}
-            className={`h-1.5 rounded-full transition-all ${i === current ? "w-6 bg-primary" : "w-1.5 bg-white/50 hover:bg-white/80"}`} />
+          <button
+            key={i}
+            type="button"
+            aria-label={`Ver anuncio ${i + 1}`}
+            aria-pressed={i === current}
+            onClick={() => { setCurrent(i); setProgress(100); hasTracked.current = false; }}
+            className={`h-1.5 rounded-full transition-all ${i === current ? "w-6 bg-primary" : "w-1.5 bg-white/50 hover:bg-white/80"}`}
+          />
         ))}
       </div>
 
@@ -226,7 +232,7 @@ export default function AdCarousel({ placement, className = "" }: { placement: s
           </div>
 
           {tier.skippable && ads.length > 1 && (
-            <button
+            <button type="button" aria-label="Saltar anuncio"
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); goNext(); }}
               className="absolute right-3 top-12 rounded-lg bg-black/30 px-2.5 py-1 text-[11px] text-white/80 hover:bg-black/50 hover:text-white backdrop-blur-sm transition-colors"
             >

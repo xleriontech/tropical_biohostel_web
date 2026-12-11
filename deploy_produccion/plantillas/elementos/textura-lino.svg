@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <title>Textura Lino - Tropical Biohostel</title>
+  <defs>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5EFE0"/><stop offset="100%" stop-color="#D4C9B0"/></linearGradient>
+    <pattern id="weave" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0,0 L5,5 M-1,4 L1,6 M4,-1 L6,1" stroke="#6B4423" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="url(#linen)"/>
+  <rect width="800" height="800" fill="url(#weave)"/>
+</svg>

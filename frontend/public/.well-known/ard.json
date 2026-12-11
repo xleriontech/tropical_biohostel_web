@@ -1,0 +1,121 @@
+{
+  "version": "1",
+  "name": "Tropical Biohostel",
+  "description": "Eco-hostel en Nocaima, Cundinamarca (Colombia). Hospedaje, experiencias de naturaleza, gastronomía y bienestar.",
+  "url": "https://tropicalbiohostel.com/",
+  "language": "es-CO",
+  "contact": {
+    "whatsapp": "+573209079174",
+    "instagram": "https://www.instagram.com/tropicalbiohostel/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:home",
+      "displayName": "Inicio",
+      "type": "text/html",
+      "url": "https://tropicalbiohostel.com/",
+      "representativeQueries": [
+        "eco hostel en Nocaima",
+        "hospedaje naturaleza Cundinamarca",
+        "Tropical Biohostel"
+      ]
+    },
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:cosmic-bungalow",
+      "displayName": "Cosmic Bungalow",
+      "type": "text/html",
+      "url": "https://tropicalbiohostel.com/cosmic-bungalow/",
+      "representativeQueries": [
+        "bungalow en Nocaima",
+        "hospedaje romántico naturaleza",
+        "Cosmic Bungalow Tropical Biohostel"
+      ]
+    },
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:cabana-de-la-luna",
+      "displayName": "Cabaña de la Luna",
+      "type": "text/html",
+      "url": "https://tropicalbiohostel.com/cabana-de-la-luna/",
+      "representativeQueries": [
+        "cabaña en Nocaima",
+        "alojamiento rural Cundinamarca",
+        "Cabaña de la Luna"
+      ]
+    },
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:experiencias",
+      "displayName": "Experiencias",
+      "type": "text/html",
+      "url": "https://tropicalbiohostel.com/experiencias/",
+      "representativeQueries": [
+        "experiencias de naturaleza Nocaima",
+        "actividades ecohostel",
+        "turismo rural Cundinamarca"
+      ]
+    },
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:rutas",
+      "displayName": "Rutas",
+      "type": "text/html",
+      "url": "https://tropicalbiohostel.com/rutas/",
+      "representativeQueries": [
+        "ruta del café Nocaima",
+        "caminatas naturaleza Cundinamarca",
+        "rutas ecológicas"
+      ]
+    },
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:gastronomia",
+      "displayName": "Gastronomía",
+      "type": "text/html",
+      "url": "https://tropicalbiohostel.com/gastronomia/",
+      "representativeQueries": [
+        "comida local Nocaima",
+        "gastronomía del territorio",
+        "restaurante ecohostel"
+      ]
+    },
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:bienestar",
+      "displayName": "Bienestar",
+      "type": "text/html",
+      "url": "https://tropicalbiohostel.com/bienestar/",
+      "representativeQueries": [
+        "yoga en Nocaima",
+        "bienestar naturaleza",
+        "tai chi Cundinamarca"
+      ]
+    },
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:donaciones-siembra",
+      "displayName": "Apadrina un árbol",
+      "type": "text/html",
+      "url": "https://tropicalbiohostel.com/donaciones/siembra/",
+      "representativeQueries": [
+        "apadrinar un árbol Colombia",
+        "donación siembra Nocaima",
+        "reforestación"
+      ]
+    },
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:sitemap",
+      "displayName": "Sitemap",
+      "type": "application/xml",
+      "url": "https://tropicalbiohostel.com/sitemap.xml",
+      "representativeQueries": [
+        "sitemap Tropical Biohostel",
+        "páginas del sitio Tropical Biohostel"
+      ]
+    },
+    {
+      "identifier": "urn:air:tropicalbiohostel.com:llms",
+      "displayName": "LLMs",
+      "type": "text/plain",
+      "url": "https://tropicalbiohostel.com/llms.txt",
+      "representativeQueries": [
+        "información para agentes IA Tropical Biohostel",
+        "resumen del sitio Tropical Biohostel"
+      ]
+    }
+  ]
+}
