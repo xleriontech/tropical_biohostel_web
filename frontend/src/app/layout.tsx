@@ -135,7 +135,12 @@ const jsonLd = {
         "https://tropicalbiohostel.com/fotos/cabana-luna-1.webp"
       ],
       "telephone": "+57 320 907 9174",
-      "priceRange": "$$",
+      "priceRange": "$",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "RNT",
+        "value": "52552"
+      },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Nocaima",
