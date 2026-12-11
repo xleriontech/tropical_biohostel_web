@@ -654,22 +654,15 @@ export class ChatService {
       : 'Aún no me has contado qué buscas. ';
   }
 
-  /** Respuesta conversacional desde un fragmento del RAG (con variedad). */
+  /** Respuesta conversacional desde un fragmento del RAG (fiel al contenido). */
   private respuestaRag(f: { contenido: string; documentoTitulo: string }): string {
-    const aperturas = [
-      '¡Buena pregunta! 😊 ',
-      'Mira lo que encontré para ti: ',
-      'Te cuento lo que sé: ',
-      '¡Claro! Sobre eso te digo: ',
-    ];
     const cierres = [
       ' ¿Te sirve o quieres saber algo más?',
       ' ¿Seguimos con algo más de tu visita?',
       ' ¿Quieres que profundicemos en algo?',
     ];
-    const ap = aperturas[Math.floor(Math.random() * aperturas.length)];
     const ci = cierres[Math.floor(Math.random() * cierres.length)];
-    return `${ap}${this.recortar(f.contenido, 400)}${ci} 📖 (Fuente: ${f.documentoTitulo})`;
+    return `${this.recortar(f.contenido, 700).trim()}${ci}\n\nFuente: ${f.documentoTitulo}`;
   }
 
   /** La pregunta pendiente según lo que falta por saber. */
@@ -715,7 +708,7 @@ export class ChatService {
       const frags = await this.rag.buscar(mensaje, 4);
       if (frags.length) {
         contextoRag =
-          '\n\nCONTEXTO DE LA BASE DE CONOCIMIENTO (úsalo para responder con datos exactos, sin inventar):\n' +
+          '\n\nCONTEXTO DE LA BASE DE CONOCIMIENTO (responde FIEL a este contenido, sin inventar ni contradecirlo; si el usuario pregunta algo cubierto aquí, usa esta información tal como es):\n' +
           frags.map((f, i) => `[${i + 1}] (${f.documentoTitulo}): ${f.contenido.slice(0, 700)}`).join('\n');
       }
     } catch {}
