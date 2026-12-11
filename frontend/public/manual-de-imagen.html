@@ -80,11 +80,16 @@
   }
   .main-content {
     margin-left: 280px;
+    min-width: 0;
+    position: relative;
   }
   @media (max-width: 1024px) {
     .sidebar { transform: translateX(-100%); }
     .sidebar.open { transform: translateX(0); }
     .main-content { margin-left: 0; }
+  }
+  @media (min-width: 1025px) {
+    .main-content { margin-left: 280px !important; }
   }
 
   /* Sections */
@@ -1007,6 +1012,7 @@
     <a href="#plan-instagram">12 · Plan Instagram</a>
     <a href="#estudio">13 · Estudio Instagram</a>
     <a href="#gobernanza">14 · Gobernanza</a>
+    <a href="#plantillas-fotos">15 · Plantillas para fotos</a>
   </div>
   <div class="p-6 mt-4 mx-4 rounded-lg" style="background: rgba(232,169,74,0.1);">
     <div class="font-hand text-2xl text-sol mb-2">"Donde el café comienza y el ruido termina"</div>
@@ -1088,12 +1094,12 @@
             <p class="text-sm text-carbon/70">Desconexión digital, ritmo lento, silencio consciente.</p>
           </div>
           <div class="value-card reveal">
-            <div class="text-4xl mb-3">🔥</div>
+            <div class="mb-3"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 18 36 Q 16 28 24 20 Q 32 28 30 36" fill="none" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><path d="M 22 36 Q 21 30 24 26 Q 27 30 26 36" fill="none" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><line x1="14" y1="38" x2="34" y2="38" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
             <h3 class="font-display text-2xl text-bosque mb-2">Comunidad</h3>
             <p class="text-sm text-carbon/70">Encuentro genuino entre huéspedes y naturaleza.</p>
           </div>
           <div class="value-card reveal">
-            <div class="text-4xl mb-3">🌿</div>
+            <div class="mb-3"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 24 40 Q 20 25 24 12 Q 28 25 24 40" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/><path d="M 24 12 Q 18 18 16 24" fill="none" stroke="#8FB573" stroke-width="1.5" stroke-linecap="round"/><path d="M 24 12 Q 30 18 32 24" fill="none" stroke="#8FB573" stroke-width="1.5" stroke-linecap="round"/></svg></div>
             <h3 class="font-display text-2xl text-bosque mb-2">Autenticidad</h3>
             <p class="text-sm text-carbon/70">Sin artificios, sin sobreproducción, real y tangible.</p>
           </div>
@@ -1160,7 +1166,7 @@
           </div>
           <div class="logo-card bg-carbon reveal" style="min-height: 200px;">
             <div class="text-center flex flex-col justify-center h-full gap-3">
-              <img src="/icons/icon-512.png" alt="Icono PWA Tropical Biohostel" class="w-20 h-auto mx-auto rounded-2xl" width="512" height="512">
+              <img src="/favicon.svg" alt="Emblema PWA Tropical Biohostel" class="w-20 h-auto mx-auto" width="1111" height="1101">
               <div class="text-xs text-crema">App · iconos PWA</div>
             </div>
           </div>
@@ -1178,6 +1184,7 @@
                 <th class="px-6 py-4">Contenido</th>
                 <th class="px-6 py-4">Dimensiones</th>
                 <th class="px-6 py-4 hidden md:table-cell">Uso</th>
+                <th class="px-6 py-4">Descarga</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-piedra">
@@ -1198,6 +1205,7 @@
                 <td class="px-6 py-4">Emblema aislado (isotipo)</td>
                 <td class="px-6 py-4">1111 × 1101</td>
                 <td class="px-6 py-4 hidden md:table-cell">Favicon, sellos, avatares, merchandising</td>
+                <td class="px-6 py-4"><a href="/favicon.svg" download="favicon.svg" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold text-bosque hover:bg-crema transition-colors" title="Descargar favicon.svg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar</a></td>
               </tr>
               <tr>
                 <td class="px-6 py-4 font-mono text-xs">/icons/icon-192 · 512 · maskable</td>
@@ -1227,11 +1235,11 @@
           <div class="mt-6 flex gap-8 text-sm">
             <div>
               <div class="text-cafe">Tamaño mínimo impreso</div>
-              <div class="font-display text-2xl text-bosque">20 mm</div>
+              <button type="button" class="copy-val font-display text-2xl text-bosque" data-copy="20 mm" title="Copiar">20 mm</button>
             </div>
             <div>
               <div class="text-cafe">Tamaño mínimo digital</div>
-              <div class="font-display text-2xl text-bosque">100 px</div>
+              <button type="button" class="copy-val font-display text-2xl text-bosque" data-copy="100 px" title="Copiar">100 px</button>
             </div>
           </div>
           <p class="text-xs text-carbon/60 mt-3">
@@ -1259,7 +1267,7 @@
     <div class="max-w-6xl">
       <div class="section-number reveal">04 · Paleta Cromática</div>
       <h2 class="section-title reveal">Los colores<br>del territorio</h2>
-      <p class="text-lg text-carbon/70 max-w-2xl reveal mb-12">
+      <p class="text-lg text-carbon/70 max-w-2xl reveal mb-4">
         Haz clic en cualquier color para copiar su código HEX. La proporción recomendada 
         es 60% neutros / 30% primarios / 10% secundarios.
       </p>
@@ -1425,6 +1433,7 @@
           <div class="text-right text-sm text-carbon/60">
             <div>Serif moderna · Orgánica</div>
             <div>Pesos en uso: 300, 400, 600 · itálica</div>
+            <div class="mt-2"><a href="https://fonts.google.com/specimen/Fraunces" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold text-bosque hover:bg-crema transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar / ver en Google Fonts</a></div>
           </div>
         </div>
         <div class="font-display text-6xl text-bosque leading-none mb-4">Aa Bb Cc Dd Ee</div>
@@ -1446,6 +1455,7 @@
           <div class="text-right text-sm text-carbon/60">
             <div>Sans-serif humanista</div>
             <div>Pesos: 400, 500, 600</div>
+            <div class="mt-2"><a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold text-bosque hover:bg-crema transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar / ver en Google Fonts</a></div>
           </div>
         </div>
         <div class="text-6xl text-bosque leading-none mb-4">Aa Bb Cc Dd Ee</div>
@@ -1467,6 +1477,7 @@
           <div class="text-right text-sm text-carbon/60">
             <div>Manuscrita orgánica</div>
             <div>Uso limitado: citas, firmas · No se carga en el sitio web</div>
+            <div class="mt-2"><a href="https://fonts.google.com/specimen/Caveat" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold text-bosque hover:bg-crema transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar / ver en Google Fonts</a></div>
           </div>
         </div>
         <div class="font-hand text-6xl text-bosque leading-tight">
@@ -1568,6 +1579,7 @@
             <div>
               <div class="font-display text-xl text-crema">Paisaje</div>
               <div class="text-xs opacity-70">Montañas de Nocaima</div>
+              <a href="/plantillas/fotografia/paisaje-montanas-nocaima.svg" download="paisaje-montanas-nocaima.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#F5EFE0;text-decoration:underline;opacity:.9;">Descargar SVG</a>
             </div>
           </div>
         </div>
@@ -1583,6 +1595,7 @@
             <div>
               <div class="font-display text-xl text-crema">Rituales</div>
               <div class="text-xs opacity-70">Preparación de café</div>
+              <a href="/plantillas/fotografia/rituales-preparacion-cafe.svg" download="rituales-preparacion-cafe.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#F5EFE0;text-decoration:underline;opacity:.9;">Descargar SVG</a>
             </div>
           </div>
         </div>
@@ -1598,6 +1611,7 @@
             <div>
               <div class="font-display text-xl text-crema">Comunidad</div>
               <div class="text-xs opacity-70">Fogata y conversación</div>
+              <a href="/plantillas/fotografia/comunidad-fogata.svg" download="comunidad-fogata.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#F5EFE0;text-decoration:underline;opacity:.9;">Descargar SVG</a>
             </div>
           </div>
         </div>
@@ -1613,6 +1627,7 @@
             <div>
               <div class="font-display text-xl text-crema">Detalle Botánico</div>
               <div class="text-xs opacity-70">Frutos y hojas</div>
+              <a href="/plantillas/fotografia/detalle-botanico.svg" download="detalle-botanico.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#F5EFE0;text-decoration:underline;opacity:.9;">Descargar SVG</a>
             </div>
           </div>
         </div>
@@ -1628,6 +1643,7 @@
             <div>
               <div class="font-display text-xl text-crema">Arquitectura</div>
               <div class="text-xs opacity-70">Cabañas orgánicas</div>
+              <a href="/plantillas/fotografia/arquitectura-cabanas.svg" download="arquitectura-cabanas.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#F5EFE0;text-decoration:underline;opacity:.9;">Descargar SVG</a>
             </div>
           </div>
         </div>
@@ -1643,6 +1659,7 @@
             <div>
               <div class="font-display text-xl text-crema">Gastronomía</div>
               <div class="text-xs opacity-70">Sabores del territorio</div>
+              <a href="/plantillas/fotografia/gastronomia-sabores.svg" download="gastronomia-sabores.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#F5EFE0;text-decoration:underline;opacity:.9;">Descargar SVG</a>
             </div>
           </div>
         </div>
@@ -1683,6 +1700,7 @@
         Línea continua de 1.5px, terminaciones redondeadas, grid 24x24px. 
         Todos los iconos deben pertenecer al mismo set.
       </p>
+      <a href="/plantillas/iconos/iconos-tropical-set.svg" download="iconos-tropical-set.svg" style="display:inline-flex;align-items:center;gap:8px;background:#1F3D2B;color:#F5EFE0;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;margin-bottom:24px;" class="reveal visible">Descargar set completo (SVG)</a>
 
       <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
         <div class="icon-item reveal">
@@ -1692,6 +1710,7 @@
             <path d="M 24 12 Q 30 18 32 24" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <div class="text-xs text-carbon/70">Hoja de café</div>
+          <a href="/plantillas/iconos/hoja-de-cafe.svg" download="hoja-de-cafe.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
         <div class="icon-item reveal">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3">
@@ -1699,6 +1718,7 @@
             <circle cx="36" cy="10" r="4" fill="none" stroke="#E8A94A" stroke-width="1.5"/>
           </svg>
           <div class="text-xs text-carbon/70">Montaña con sol</div>
+          <a href="/plantillas/iconos/montana-con-sol.svg" download="montana-con-sol.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
         <div class="icon-item reveal">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3">
@@ -1706,6 +1726,7 @@
             <rect x="20" y="28" width="8" height="8" fill="none" stroke="#1F3D2B" stroke-width="1.5"/>
           </svg>
           <div class="text-xs text-carbon/70">Cabaña</div>
+          <a href="/plantillas/iconos/cabana.svg" download="cabana.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
         <div class="icon-item reveal">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3">
@@ -1715,6 +1736,7 @@
             <path d="M 26 18 Q 26 12 28 10" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <div class="text-xs text-carbon/70">Taza de café</div>
+          <a href="/plantillas/iconos/taza-de-cafe.svg" download="taza-de-cafe.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
         <div class="icon-item reveal">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3">
@@ -1723,6 +1745,7 @@
             <line x1="14" y1="38" x2="34" y2="38" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <div class="text-xs text-carbon/70">Fogata</div>
+          <a href="/plantillas/iconos/fogata.svg" download="fogata.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
         <div class="icon-item reveal">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3">
@@ -1731,6 +1754,7 @@
             <line x1="38" y1="20" x2="38" y2="34" stroke="#1F3D2B" stroke-width="1.5"/>
           </svg>
           <div class="text-xs text-carbon/70">Hamaca</div>
+          <a href="/plantillas/iconos/hamaca.svg" download="hamaca.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
         <div class="icon-item reveal">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3">
@@ -1739,12 +1763,14 @@
             <circle cx="32" cy="18" r="2" fill="#8FB573"/>
           </svg>
           <div class="text-xs text-carbon/70">Sendero</div>
+          <a href="/plantillas/iconos/sendero.svg" download="sendero.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
         <div class="icon-item reveal">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3">
             <path d="M 24 10 Q 16 22 16 30 Q 16 38 24 38 Q 32 38 32 30 Q 32 22 24 10" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <div class="text-xs text-carbon/70">Gota de agua</div>
+          <a href="/plantillas/iconos/gota-de-agua.svg" download="gota-de-agua.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
         <div class="icon-item reveal">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3">
@@ -1755,12 +1781,14 @@
             <line x1="36" y1="24" x2="40" y2="24" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <div class="text-xs text-carbon/70">Sol</div>
+          <a href="/plantillas/iconos/sol.svg" download="sol.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
         <div class="icon-item reveal">
           <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" class="mx-auto mb-3">
             <path d="M 30 14 Q 18 16 16 28 Q 18 38 30 36 Q 22 34 22 26 Q 22 18 30 14" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <div class="text-xs text-carbon/70">Luna</div>
+          <a href="/plantillas/iconos/luna.svg" download="luna.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">SVG</a>
         </div>
       </div>
 
@@ -1805,6 +1833,7 @@
             </svg>
             <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur p-4 rounded-lg">
               <div class="font-display text-lg text-bosque">Patrón de Hojas</div>
+              <a href="/plantillas/elementos/patron-hojas.svg" download="patron-hojas.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">Descargar SVG</a>
               <div class="text-xs text-carbon/60">Opacidad 10-15% · Fondos sutiles</div>
             </div>
           </div>
@@ -1825,6 +1854,7 @@
             </svg>
             <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur p-4 rounded-lg">
               <div class="font-display text-lg text-bosque">Topografía</div>
+              <a href="/plantillas/elementos/patron-topografia.svg" download="patron-topografia.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">Descargar SVG</a>
               <div class="text-xs text-carbon/60">Curvas de nivel · Mapas de Nocaima</div>
             </div>
           </div>
@@ -1848,6 +1878,7 @@
             </svg>
             <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur p-4 rounded-lg">
               <div class="font-display text-lg text-bosque">Papel Artesanal</div>
+              <a href="/plantillas/elementos/patron-papel-artesanal.svg" download="patron-papel-artesanal.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">Descargar SVG</a>
               <div class="text-xs text-carbon/60">Fibra visible · Papelería</div>
             </div>
           </div>
@@ -1860,21 +1891,25 @@
           <div class="aspect-square rounded-xl" style="background: linear-gradient(135deg, #6B4423, #3E2F23); background-image: repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(245,239,224,0.05) 8px, rgba(245,239,224,0.05) 9px);">
             <div class="h-full flex items-end p-4">
               <div class="font-display text-crema text-sm">Madera</div>
+              <a href="/plantillas/elementos/textura-madera.svg" download="textura-madera.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">Descargar SVG</a>
             </div>
           </div>
           <div class="aspect-square rounded-xl" style="background: linear-gradient(135deg, #F5EFE0, #D4C9B0); background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(107,68,35,0.05) 4px, rgba(107,68,35,0.05) 5px);">
             <div class="h-full flex items-end p-4">
               <div class="font-display text-bosque text-sm">Lino</div>
+              <a href="/plantillas/elementos/textura-lino.svg" download="textura-lino.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">Descargar SVG</a>
             </div>
           </div>
           <div class="aspect-square rounded-xl" style="background: #2A241E; background-image: radial-gradient(circle at 30% 40%, rgba(232,169,74,0.1) 0%, transparent 50%);">
             <div class="h-full flex items-end p-4">
               <div class="font-display text-crema text-sm">Barro</div>
+              <a href="/plantillas/elementos/textura-barro.svg" download="textura-barro.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">Descargar SVG</a>
             </div>
           </div>
           <div class="aspect-square rounded-xl" style="background: linear-gradient(135deg, #1F3D2B, #3E2F23); background-image: radial-gradient(ellipse at 50% 50%, rgba(143,181,115,0.15) 0%, transparent 70%);">
             <div class="h-full flex items-end p-4">
               <div class="font-display text-crema text-sm">Musgo</div>
+              <a href="/plantillas/elementos/textura-musgo.svg" download="textura-musgo.svg" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#1F3D2B;text-decoration:underline;">Descargar SVG</a>
             </div>
           </div>
         </div>
@@ -1890,22 +1925,22 @@
 
       <div class="grid md:grid-cols-4 gap-4 mb-12">
         <div class="p-6 rounded-xl bg-white reveal">
-          <div class="text-3xl mb-2">🌡️</div>
+          <div class="mb-3" style="width:40px;height:40px;"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="7" fill="none" stroke="#E8A94A" stroke-width="1.5"/><line x1="24" y1="9" x2="24" y2="13" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><line x1="24" y1="35" x2="24" y2="39" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><line x1="9" y1="24" x2="13" y2="24" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><line x1="35" y1="24" x2="39" y2="24" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><line x1="13.5" y1="13.5" x2="16.5" y2="16.5" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><line x1="31.5" y1="31.5" x2="34.5" y2="34.5" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><line x1="34.5" y1="13.5" x2="31.5" y2="16.5" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><line x1="16.5" y1="31.5" x2="13.5" y2="34.5" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
           <div class="font-display text-xl text-bosque mb-2">Cálida</div>
           <div class="text-xs text-carbon/60">No fría</div>
         </div>
         <div class="p-6 rounded-xl bg-white reveal">
-          <div class="text-3xl mb-2">📜</div>
+          <div class="mb-3" style="width:40px;height:40px;"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 14 36 Q 20 30 30 18 L 34 14 L 36 16 L 32 20 Q 20 30 14 36 Z" fill="none" stroke="#6B4423" stroke-width="1.5" stroke-linejoin="round"/><path d="M 14 36 L 12 40 L 16 38" fill="none" stroke="#6B4423" stroke-width="1.5" stroke-linejoin="round"/><path d="M 28 20 L 32 24" stroke="#6B4423" stroke-width="1.5" stroke-linecap="round"/></svg></div>
           <div class="font-display text-xl text-bosque mb-2">Poética</div>
           <div class="text-xs text-carbon/60">No corporativa</div>
         </div>
         <div class="p-6 rounded-xl bg-white reveal">
-          <div class="text-3xl mb-2">👃</div>
+          <div class="mb-3" style="width:40px;height:40px;"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 14 18 Q 18 18 20 22 Q 22 26 22 30" fill="none" stroke="#8FB573" stroke-width="1.5" stroke-linecap="round"/><path d="M 24 16 Q 28 16 30 20 Q 32 24 32 28" fill="none" stroke="#8FB573" stroke-width="1.5" stroke-linecap="round"/><path d="M 34 20 Q 36 22 36 26" fill="none" stroke="#8FB573" stroke-width="1.5" stroke-linecap="round"/><path d="M 18 34 Q 24 38 30 34" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/></svg></div>
           <div class="font-display text-xl text-bosque mb-2">Sensorial</div>
           <div class="text-xs text-carbon/60">No descriptiva</div>
         </div>
         <div class="p-6 rounded-xl bg-white reveal">
-          <div class="text-3xl mb-2">🇨🇴</div>
+          <div class="mb-3" style="width:40px;height:40px;"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 8 36 L 18 20 L 26 28 L 36 14 L 42 36" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 30 32 Q 28 28 30 24 Q 32 28 30 32" fill="#8FB573" opacity="0.9"/></svg></div>
           <div class="font-display text-xl text-bosque mb-2">Colombiana</div>
           <div class="text-xs text-carbon/60">No neutra</div>
         </div>
@@ -1985,15 +2020,16 @@
       <!-- Hashtags -->
       <div class="mt-12 reveal">
         <div class="text-cafe text-sm tracking-widest uppercase mb-6">Hashtags oficiales</div>
+        <p class="text-sm text-carbon/70 mb-4">Haz clic en un hashtag para copiarlo. Recomendado en minúsculas para consistencia.</p>
         <div class="flex flex-wrap gap-2">
-          <span class="px-4 py-2 bg-bosque text-crema rounded-full text-sm font-display">#TropicalBiohostel</span>
-          <span class="px-4 py-2 bg-cafe text-crema rounded-full text-sm font-display">#DondeElCafeComienza</span>
-          <span class="px-4 py-2 bg-sol text-bosque rounded-full text-sm font-display">#NocaimaSecreta</span>
-          <span class="px-4 py-2 bg-hoja text-bosque rounded-full text-sm font-display">#BiohostelColombia</span>
-          <span class="px-4 py-2 bg-piedra text-bosque rounded-full text-sm font-display">#TurismoSostenible</span>
-          <span class="px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra">#CundinamarcaNatural</span>
-          <span class="px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra">#ParcheEnElBosque</span>
-          <span class="px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra">#FogataYConversacion</span>
+          <button type="button" class="copy-val px-4 py-2 bg-bosque text-crema rounded-full text-sm font-display" data-copy="#tropicalbiohostel">#tropicalbiohostel</button>
+          <button type="button" class="copy-val px-4 py-2 bg-cafe text-crema rounded-full text-sm font-display" data-copy="#dondeelcafecomienza">#dondeelcafecomienza</button>
+          <button type="button" class="copy-val px-4 py-2 bg-sol text-bosque rounded-full text-sm font-display" data-copy="#nocaima">#nocaima</button>
+          <button type="button" class="copy-val px-4 py-2 bg-hoja text-bosque rounded-full text-sm font-display" data-copy="#biohostelcolombia">#biohostelcolombia</button>
+          <button type="button" class="copy-val px-4 py-2 bg-piedra text-bosque rounded-full text-sm font-display" data-copy="#turismosostenible">#turismosostenible</button>
+          <button type="button" class="copy-val px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra" data-copy="#cundinamarcanatural">#cundinamarcanatural</button>
+          <button type="button" class="copy-val px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra" data-copy="#parcheenelbosque">#parcheenelbosque</button>
+          <button type="button" class="copy-val px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra" data-copy="#fogatayconversacion">#fogatayconversacion</button>
         </div>
       </div>
     </div>
@@ -2109,7 +2145,7 @@
                 <div class="font-display text-3xl text-crema leading-tight mb-2">
                   El café<br>se siente<br>antes de<br>beberse.
                 </div>
-                <div class="font-hand text-xl text-sol">☕ Donde el café comienza</div>
+                <div class="font-hand text-xl text-sol" style="display:flex;align-items:center;gap:8px;"><svg viewBox="0 0 48 48" width="22" height="22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0"><path d="M 14 32 Q 14 22 24 22 Q 34 22 34 32" fill="none" stroke="#E8A94A" stroke-width="1.5"/><path d="M 34 26 Q 40 26 40 30 Q 40 34 34 34" fill="none" stroke="#E8A94A" stroke-width="1.5"/><path d="M 20 18 Q 20 12 22 10" fill="none" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/></svg>Donde el café comienza</div>
               </div>
             </div>
             <div class="p-4 bg-white">
@@ -2146,7 +2182,7 @@
               <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 50% 30%, #E8A94A, transparent 60%);"></div>
               <div class="relative flex justify-between items-start">
                 <div class="text-crema text-xs tracking-widest">@tropical_biohostel</div>
-                <div class="text-crema text-xs">🔥</div>
+                <div class="text-crema text-xs"><svg viewBox="0 0 48 48" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M 18 36 Q 16 28 24 20 Q 32 28 30 36" fill="none" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><path d="M 22 36 Q 21 30 24 26 Q 27 30 26 36" fill="none" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/><line x1="14" y1="38" x2="34" y2="38" stroke="#F5EFE0" stroke-width="1.5" stroke-linecap="round"/></svg></div>
               </div>
               <div class="relative text-center">
                 <div class="font-hand text-4xl text-sol mb-4">Esta noche...</div>
@@ -2440,7 +2476,7 @@
       </p>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
         <div class="value-card reveal">
-          <div class="text-4xl mb-4">🎨</div>
+          <div class="mb-4" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="#1F3D2B" stroke-width="1.5"/><circle cx="18" cy="20" r="2" fill="#E8A94A"/><circle cx="26" cy="16" r="2" fill="#8FB573"/><circle cx="32" cy="24" r="2" fill="#6B4423"/><circle cx="20" cy="30" r="2.5" fill="#D4C9B0" stroke="#1F3D2B" stroke-width="0.8"/></svg></div>
           <div class="badge badge-critical mb-3">Crítico</div>
           <h4 class="font-display text-2xl text-bosque mb-3">Identidad Visual</h4>
           <p class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">Alinear toda la comunicación con este manual: colores, tipografías, tono.</p>
@@ -2451,7 +2487,7 @@
           </div>
         </div>
         <div class="value-card reveal">
-          <div class="text-4xl mb-4">📸</div>
+          <div class="mb-4" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="10" y="16" width="28" height="20" rx="4" fill="none" stroke="#1F3D2B" stroke-width="1.5"/><circle cx="24" cy="26" r="6" fill="none" stroke="#1F3D2B" stroke-width="1.5"/><path d="M18 16 L20 12 L28 12 L30 16" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
           <div class="badge badge-critical mb-3">Crítico</div>
           <h4 class="font-display text-2xl text-bosque mb-3">Contenido Estratégico</h4>
           <p class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">5 pilares de contenido: Experiencia, Utilidad, UGC, Contexto local, Behind the scenes.</p>
@@ -2465,7 +2501,7 @@
           </div>
         </div>
         <div class="value-card reveal">
-          <div class="text-4xl mb-4">💬</div>
+          <div class="mb-4" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 14 H36 V30 H20 L14 36 V30 H12 Z" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linejoin="round"/><line x1="18" y1="20" x2="30" y2="20" stroke="#8FB573" stroke-width="1.5" stroke-linecap="round"/><line x1="18" y1="25" x2="26" y2="25" stroke="#8FB573" stroke-width="1.5" stroke-linecap="round"/></svg></div>
           <div class="badge badge-high mb-3">Alto</div>
           <h4 class="font-display text-2xl text-bosque mb-3">Narrativa Emocional</h4>
           <p class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">Activar 4 disparadores: pertenencia, calma, curiosidad y aspiración sensorial.</p>
@@ -2476,7 +2512,7 @@
           </div>
         </div>
         <div class="value-card reveal">
-          <div class="text-4xl mb-4">🤖</div>
+          <div class="mb-4" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="14" y="16" width="20" height="18" rx="4" fill="none" stroke="#1F3D2B" stroke-width="1.5"/><circle cx="20" cy="24" r="2" fill="#8FB573"/><circle cx="28" cy="24" r="2" fill="#8FB573"/><path d="M20 30 H28" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/><line x1="24" y1="10" x2="24" y2="16" stroke="#6B4423" stroke-width="1.5" stroke-linecap="round"/><circle cx="24" cy="9" r="1.5" fill="#E8A94A"/></svg></div>
           <div class="badge badge-high mb-3">Alto</div>
           <h4 class="font-display text-2xl text-bosque mb-3">Automatización IA</h4>
           <p class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">WhatsApp Business API + ManyChat para respuestas 24/7 y cierre de ventas automático.</p>
@@ -2487,7 +2523,7 @@
           </div>
         </div>
         <div class="value-card reveal">
-          <div class="text-4xl mb-4">👥</div>
+          <div class="mb-4" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="19" cy="18" r="5" fill="none" stroke="#1F3D2B" stroke-width="1.5"/><path d="M9 36 C9 29 14 26 19 26 C24 26 29 29 29 36" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/><circle cx="31" cy="20" r="4" fill="none" stroke="#6B4423" stroke-width="1.5"/><path d="M29 36 C29 31 33 28 36 28 C39 28 41 30 42 33" fill="none" stroke="#6B4423" stroke-width="1.5" stroke-linecap="round"/></svg></div>
           <div class="badge badge-medium mb-3">Medio</div>
           <h4 class="font-display text-2xl text-bosque mb-3">UGC y Comunidad</h4>
           <p class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">Sistema proactivo para capturar y reutilizar contenido de huéspedes reales.</p>
@@ -2498,7 +2534,7 @@
           </div>
         </div>
         <div class="value-card reveal">
-          <div class="text-4xl mb-4">💰</div>
+          <div class="mb-4" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="#1F3D2B" stroke-width="1.5"/><path d="M24 16 V32 M20 20 C20 18 22 16 24 16 C27 16 28 18 28 20 C28 22 26 23 24 24 C22 25 20 26 20 28 C20 30 22 32 24 32 C26 32 28 30 28 28" fill="none" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/></svg></div>
           <div class="badge badge-critical mb-3">Crítico</div>
           <h4 class="font-display text-2xl text-bosque mb-3">Conversión Directa</h4>
           <p class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">Reducir OTAs con beneficios exclusivos para reservas directas por WhatsApp.</p>
@@ -2755,42 +2791,42 @@
       </p>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
         <div class="kpi-card reveal">
-          <div class="flex justify-between items-start mb-4"><div class="text-3xl">💾</div><div class="badge badge-critical">Crítico</div></div>
+          <div class="flex justify-between items-start mb-4"><div class="" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 12 H30 L34 16 V36 H14 Z" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linejoin="round"/><rect x="18" y="12" width="10" height="8" fill="none" stroke="#6B4423" stroke-width="1.5"/><rect x="18" y="26" width="12" height="10" rx="1" fill="none" stroke="#1F3D2B" stroke-width="1.5"/></svg></div><div class="badge badge-critical">Crítico</div></div>
           <div class="font-display text-2xl text-bosque mb-2">Guardados por post</div>
           <div class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">Indica alta intención de viaje. Los usuarios guardan lo que planean hacer.</div>
           <div class="flex justify-between text-xs"><span style="color: var(--cafe);">Actual: ~0.5%</span><span class="text-hoja font-semibold">Meta: 3-5%</span></div>
           <div class="progress-bar mt-2"><div class="progress-fill" style="width: 10%"></div></div>
         </div>
         <div class="kpi-card reveal">
-          <div class="flex justify-between items-start mb-4"><div class="text-3xl">👤</div><div class="badge badge-critical">Crítico</div></div>
+          <div class="flex justify-between items-start mb-4"><div class="" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="18" r="6" fill="none" stroke="#1F3D2B" stroke-width="1.5"/><path d="M12 38 C12 30 18 26 24 26 C30 26 36 30 36 38" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="badge badge-critical">Crítico</div></div>
           <div class="font-display text-2xl text-bosque mb-2">Visitas al perfil</div>
           <div class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">Mide cuántos Reels atraen interés real hacia la marca completa.</div>
           <div class="flex justify-between text-xs"><span style="color: var(--cafe);">Actual: ~0.5%</span><span class="text-hoja font-semibold">Meta: 1-3%</span></div>
           <div class="progress-bar mt-2"><div class="progress-fill" style="width: 15%"></div></div>
         </div>
         <div class="kpi-card reveal">
-          <div class="flex justify-between items-start mb-4"><div class="text-3xl">💬</div><div class="badge badge-critical">Crítico</div></div>
+          <div class="flex justify-between items-start mb-4"><div class="" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 14 H36 V30 H20 L14 36 V30 H12 Z" fill="none" stroke="#1F3D2B" stroke-width="1.5" stroke-linejoin="round"/><line x1="18" y1="20" x2="30" y2="20" stroke="#8FB573" stroke-width="1.5" stroke-linecap="round"/><line x1="18" y1="25" x2="26" y2="25" stroke="#8FB573" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="badge badge-critical">Crítico</div></div>
           <div class="font-display text-2xl text-bosque mb-2">DMs cualificados</div>
           <div class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">40-60% de reservas de Instagram se cierran por DM. Es tu canal de venta.</div>
           <div class="flex justify-between text-xs"><span style="color: var(--cafe);">Actual: ~5/mes</span><span class="text-hoja font-semibold">Meta: 30+/mes</span></div>
           <div class="progress-bar mt-2"><div class="progress-fill" style="width: 17%"></div></div>
         </div>
         <div class="kpi-card reveal">
-          <div class="flex justify-between items-start mb-4"><div class="text-3xl">📊</div><div class="badge badge-high">Alto</div></div>
+          <div class="flex justify-between items-start mb-4"><div class="" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="12" y1="36" x2="36" y2="36" stroke="#1F3D2B" stroke-width="1.5" stroke-linecap="round"/><rect x="14" y="24" width="4" height="12" rx="1" fill="none" stroke="#8FB573" stroke-width="1.5"/><rect x="22" y="18" width="4" height="18" rx="1" fill="none" stroke="#1F3D2B" stroke-width="1.5"/><rect x="30" y="14" width="4" height="22" rx="1" fill="none" stroke="#E8A94A" stroke-width="1.5"/></svg></div><div class="badge badge-high">Alto</div></div>
           <div class="font-display text-2xl text-bosque mb-2">Tasa finalización Stories</div>
           <div class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">Indica que tu narrativa visual mantiene la atención hasta el final.</div>
           <div class="flex justify-between text-xs"><span style="color: var(--cafe);">Actual: ~50%</span><span class="text-hoja font-semibold">Meta: &gt;75%</span></div>
           <div class="progress-bar mt-2"><div class="progress-fill" style="width: 67%"></div></div>
         </div>
         <div class="kpi-card reveal">
-          <div class="flex justify-between items-start mb-4"><div class="text-3xl">💰</div><div class="badge badge-critical">Crítico</div></div>
+          <div class="flex justify-between items-start mb-4"><div class="" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="#1F3D2B" stroke-width="1.5"/><path d="M24 16 V32 M20 20 C20 18 22 16 24 16 C27 16 28 18 28 20 C28 22 26 23 24 24 C22 25 20 26 20 28 C20 30 22 32 24 32 C26 32 28 30 28 28" fill="none" stroke="#E8A94A" stroke-width="1.5" stroke-linecap="round"/></svg></div><div class="badge badge-critical">Crítico</div></div>
           <div class="font-display text-2xl text-bosque mb-2">Reservas directas</div>
           <div class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">El indicador definitivo de ROI. Porcentaje de huéspedes que llegan por Instagram.</div>
           <div class="flex justify-between text-xs"><span style="color: var(--cafe);">Actual: ~5%</span><span class="text-hoja font-semibold">Meta: 25%</span></div>
           <div class="progress-bar mt-2"><div class="progress-fill" style="width: 20%"></div></div>
         </div>
         <div class="kpi-card reveal">
-          <div class="flex justify-between items-start mb-4"><div class="text-3xl">📉</div><div class="badge badge-high">Alto</div></div>
+          <div class="flex justify-between items-start mb-4"><div class="" style="line-height:0"><svg viewBox="0 0 48 48" width="40" height="40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polyline points="10,16 18,24 24,20 36,32" fill="none" stroke="#C45C4C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="30,32 36,32 36,26" fill="none" stroke="#C45C4C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="badge badge-high">Alto</div></div>
           <div class="font-display text-2xl text-bosque mb-2">Costo de adquisición</div>
           <div class="text-sm mb-4" style="color: rgba(42,36,30,0.7);">Comparación comisiones OTA vs. inversión en marketing propio.</div>
           <div class="flex justify-between text-xs"><span style="color: var(--cafe);">OTA: 18% comisión</span><span class="text-hoja font-semibold">Meta: -15-20% anual</span></div>
@@ -3015,6 +3051,35 @@
         <div class="plan-chip"><strong class="text-bosque">3</strong> formatos · 1:1 · 4:5 · 9:16</div>
         <div class="plan-chip"><strong class="text-bosque">100%</strong> local · nada se sube a internet</div>
         <div class="plan-chip"><a href="#plan-instagram" style="color: inherit;">Ver el feed de referencia ↓</a></div>
+      </div>
+
+      <div class="reveal" style="margin: 18px 0 8px;">
+        <div style="background:#fff;border:1px solid var(--piedra);border-radius:14px;padding:20px;">
+          <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <div class="text-cafe text-xs tracking-widest uppercase">Prompt para agentes / IA</div>
+              <div class="font-display text-xl text-bosque mt-1">Identidad y uso de marca para redes sociales</div>
+            </div>
+            <button type="button" class="copy-val inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold text-bosque hover:bg-crema transition-colors" data-copy="Eres diseñador de contenido para Tropical Biohostel (Nocaima, Cundinamarca, Colombia). &#10;Marca: eco-hostel de naturaleza, bienestar y experiencias auténticas. Tono: cálido, cercano, natural, premium artesanal; nunca corporativo frío.&#10;Oferta: cabañas con baño privado, Cosmic Bungalow, gastronomía del territorio, rutas de café/cacao, bienestar (yoga, tai chi, chi kung), experiencias en naturaleza.&#10;Identidad visual:&#10;- Colores: Bosque #1F3D2B (principal), Café #6B4423, Sol #E8A94A (CTA/acento), Hoja #8FB573, Tierra #3E2F23, Crema #F5EFE0 (fondo), Piedra #D4C9B0.&#10;- Tipografías: Fraunces (titulares, serif elegante), Inter (cuerpo/UI), Caveat (acento manuscrito, uso limitado).&#10;- Estilo: natural, orgánico, luminoso, fotografía real de naturaleza/hospedaje/comida/experiencias; evitar stock genérico.&#10;Reglas:&#10;- No inventes precios, promociones, certificaciones, reseñas ni datos no confirmados.&#10;- Incluye CTA claro (reservar por WhatsApp/web) cuando aplique.&#10;- Adapta formato a la red (Instagram post 1:1, story/reel 9:16, carrusel 4:5) y objetivo (descubrimiento, reserva, confianza).&#10;- Usa hashtags en minúsculas y relevantes.&#10;- Antes de proponer piezas, revisa las tendencias/formatos vigentes de la red social objetivo y adapta la propuesta al momento actual." title="Copiar prompt">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copiar prompt
+            </button>
+          </div>
+          <p class="text-sm text-carbon/70" style="margin-bottom:10px;">Copia este prompt y úsalo en tu agente de IA para generar piezas coherentes con la marca. Pídele también que verifique usos/tendencias actuales de cada red social antes de crear.</p>
+          <pre style="white-space:pre-wrap;background:var(--crema);border:1px solid var(--piedra);border-radius:10px;padding:14px;font-size:12px;line-height:1.6;color:#3E2F23;margin:0;">Eres diseñador de contenido para Tropical Biohostel (Nocaima, Cundinamarca, Colombia). 
+Marca: eco-hostel de naturaleza, bienestar y experiencias auténticas. Tono: cálido, cercano, natural, premium artesanal; nunca corporativo frío.
+Oferta: cabañas con baño privado, Cosmic Bungalow, gastronomía del territorio, rutas de café/cacao, bienestar (yoga, tai chi, chi kung), experiencias en naturaleza.
+Identidad visual:
+- Colores: Bosque #1F3D2B (principal), Café #6B4423, Sol #E8A94A (CTA/acento), Hoja #8FB573, Tierra #3E2F23, Crema #F5EFE0 (fondo), Piedra #D4C9B0.
+- Tipografías: Fraunces (titulares, serif elegante), Inter (cuerpo/UI), Caveat (acento manuscrito, uso limitado).
+- Estilo: natural, orgánico, luminoso, fotografía real de naturaleza/hospedaje/comida/experiencias; evitar stock genérico.
+Reglas:
+- No inventes precios, promociones, certificaciones, reseñas ni datos no confirmados.
+- Incluye CTA claro (reservar por WhatsApp/web) cuando aplique.
+- Adapta formato a la red (Instagram post 1:1, story/reel 9:16, carrusel 4:5) y objetivo (descubrimiento, reserva, confianza).
+- Usa hashtags en minúsculas y relevantes.
+- Antes de proponer piezas, revisa las tendencias/formatos vigentes de la red social objetivo y adapta la propuesta al momento actual.</pre>
+        </div>
       </div>
       <div class="ig-header-tools reveal" id="igHeaderTools">
         <button class="ig-tool-btn" id="igViewMode" type="button" aria-pressed="false">👁 Modo vista</button>
@@ -3291,6 +3356,270 @@
         <div class="text-xs text-crema/50">
           Manual de Identidad Visual · v2.0 · Noviembre 2026<br>
           Documento confidencial · Uso interno y de partners autorizados
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANTILLAS PARA FOTOS -->
+  <section id="plantillas-fotos" class="bg-crema">
+    <div class="max-w-6xl">
+      <div class="section-number text-sol reveal visible">15 · Plantillas para fotos</div>
+      <h2 class="font-display text-5xl md:text-7xl leading-none mb-4 reveal visible">
+        Plantillas para<br><span class="italic" style="color:var(--cafe)">contar la finca</span>
+      </h2>
+      <p class="max-w-2xl text-tierra/80 leading-relaxed reveal visible mb-4">
+        10 plantillas base para aplicar sobre fotografías del sitio. Cada una traduce la ideología de Tropical Biohostel:
+        <strong>naturaleza que se vive</strong>, calma, origen y autenticidad. Usa siempre fotos propias, luz natural
+        cálida y la paleta 60/30/10 (neutros / verdes / sol).
+      </p>
+      <div class="p-5 rounded-xl mb-10 reveal visible" style="background:rgba(31,61,43,0.06); border:1px solid rgba(31,61,43,0.12);">
+        <p class="text-sm text-tierra/80 leading-relaxed"><strong class="text-bosque">Cómo usarlas:</strong> reemplaza el área de foto por la imagen real (misma proporción), conserva márgenes, tipografías y colores. Logo en esquina inferior derecha o superior izquierda, siempre con área de respiro. No satures, no añadas filtros fríos ni textos largos.<br><br><strong class="text-bosque">SVG descargable:</strong> cada plantilla incluye un archivo SVG organizado en capas (<code>FOTO</code>, <code>OVERLAY</code>, <code>TEXTO</code>, <code>MARCA/LOGO</code>, <code>INSTRUCCIONES-FUENTES</code>) para editar en Figma, Illustrator o Inkscape. El <strong>logo va embebido</strong> dentro del SVG y cada archivo indica exactamente qué fuentes usa. Solo reemplaza la imagen de la capa FOTO.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- 1 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:linear-gradient(180deg,#7a8f72 0%,#5e7a5a 45%,#1F3D2B 100%); overflow:hidden;">
+              <div style="position:absolute;inset:0;background:url('/fotos/sitio/tropical-voluntariado.webp') center/cover; opacity:0.75;"></div>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,61,43,0.05) 0%,rgba(31,61,43,0.15) 35%,rgba(31,61,43,0.78) 100%);"></div>
+              <div style="position:absolute;top:18px;left:18px;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#F5EFE0;opacity:.85;">Nocaima · Cundinamarca</div>
+              <div style="position:absolute;bottom:26px;left:22px;right:22px;color:#F5EFE0;">
+                <div style="font-family:'Caveat',cursive;font-size:22px;color:#E8A94A;margin-bottom:4px;">Naturaleza que se vive</div>
+                <div style="font-family:'Fraunces',serif;font-size:34px;line-height:1.05;font-weight:500;">El Abrazo<br><em style="color:#8FB573;">del Bosque</em></div>
+                <div style="margin-top:14px;display:inline-block;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;padding:8px 14px;border-radius:999px;text-transform:uppercase;">Vive la experiencia</div>
+              </div>
+              <img src="/tropical-logo-claro.svg" alt="" style="position:absolute;right:18px;bottom:18px;width:74px;opacity:.9;">
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">01</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">El Abrazo del Bosque</h3><a href="/plantillas/01-el-abrazo-del-bosque.svg" download="01-el-abrazo-del-bosque.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> portada, hero, anuncio principal. <strong>Composición:</strong> foto vertical completa + degradado bosque abajo + ubicación arriba + titular Fraunces + CTA sol. <strong>Ideal para:</strong> llegada, paisaje, bienvenida.</p>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:#D4C9B0; overflow:hidden;">
+              <div style="position:absolute;inset:0;background:url('/fotos/sitio/tropical-cafe.webp') center/cover; opacity:0.55;"></div>
+              <div style="position:absolute;inset:0;background:rgba(245,239,224,0.30);"></div>
+              <div style="position:absolute;inset:28px;border:1px solid rgba(31,61,43,0.25);border-radius:10px;"></div>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px;text-align:center;">
+                <div style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#6B4423;margin-bottom:18px;">La finca susurra</div>
+                <div style="font-family:'Caveat',cursive;font-size:44px;line-height:1.1;color:#1F3D2B;">“Donde el café comienza<br>y el ruido termina”</div>
+                <div style="width:40px;height:2px;background:#E8A94A;margin:20px auto 0;border-radius:2px;"></div>
+                <div style="margin-top:16px;font-family:'Inter',sans-serif;font-size:11px;color:#3E2F23;letter-spacing:.06em;">Tropical Biohostel · Nocaima</div>
+              </div>
+              <img src="/tropical-logo.svg" alt="" style="position:absolute;right:22px;bottom:22px;width:68px;opacity:.85;">
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">02</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">Susurro de la Finca</h3><a href="/plantillas/02-susurro-de-la-finca.svg" download="02-susurro-de-la-finca.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> frase, manifiesto, reflexión. <strong>Composición:</strong> foto aclarada + velo crema + marco fino + cita en Caveat centrada. <strong>Ideal para:</strong> mensajes de marca, pausa, bienestar.</p>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:#5e7a5a; overflow:hidden;">
+              <div style="position:absolute;inset:0;background:url('/fotos/BioHostel10.webp') center/cover; opacity:0.82;"></div>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.0) 40%,rgba(31,61,43,0.55) 100%);"></div>
+              <div style="position:absolute;top:18px;left:18px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.12em;padding:8px 12px;border-radius:6px;text-transform:uppercase;">Experiencia</div>
+              <div style="position:absolute;left:0;right:0;bottom:0;background:#1F3D2B;color:#F5EFE0;padding:20px 22px 22px;">
+                <div style="font-family:'Fraunces',serif;font-size:28px;line-height:1.1;">Ruta Viva</div>
+                <div style="font-family:'Inter',sans-serif;font-size:12px;color:#D4C9B0;margin-top:6px;line-height:1.5;">Camina, respira y descubre el origen en el territorio.</div>
+                <div style="margin-top:10px;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#E8A94A;">Tropical Biohostel →</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">03</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">Ruta Viva</h3><a href="/plantillas/03-ruta-viva.svg" download="03-ruta-viva.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> experiencias, rutas, actividades. <strong>Composición:</strong> foto en acción + etiqueta sol arriba + bloque informativo bosque abajo. <strong>Ideal para:</strong> café, caminata, bienestar, tours.</p>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:#b7a98b; overflow:hidden;">
+              <div style="position:absolute;inset:12px;border-radius:6px;overflow:hidden;">
+                <div style="position:absolute;inset:0;background:url('/fotos/BioHostel9.webp') center/cover;"></div>
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.0) 55%,rgba(62,47,35,0.55) 100%);"></div>
+              </div>
+              <div style="position:absolute;top:28px;right:28px;background:rgba(245,239,224,0.92);color:#1F3D2B;font-family:'Inter',sans-serif;font-size:9px;font-weight:700;letter-spacing:.16em;padding:8px 10px;border-radius:4px;text-transform:uppercase;">Hospedaje</div>
+              <div style="position:absolute;left:30px;bottom:30px;color:#F5EFE0;">
+                <div style="font-family:'Fraunces',serif;font-size:30px;line-height:1.05;">Refugio</div>
+                <div style="font-family:'Caveat',cursive;font-size:22px;color:#E8A94A;">descanso entre árboles</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">04</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">Refugio</h3><a href="/plantillas/04-refugio.svg" download="04-refugio.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> cabañas, Cosmic Bungalow, glamping. <strong>Composición:</strong> foto enmarcada (borde piedra/crema) + etiqueta discreta + nombre en serif. <strong>Ideal para:</strong> mostrar espacios con calma y detalle.</p>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:#8a6a4a; overflow:hidden;">
+              <div style="position:absolute;inset:0;background:url('/fotos/gastronomia/gastronomia-01.webp') center/cover;"></div>
+              <div style="position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(90deg,rgba(62,47,35,0.88) 0%,rgba(62,47,35,0.55) 70%,rgba(62,47,35,0.0) 100%);"></div>
+              <div style="position:absolute;top:28px;left:24px;bottom:28px;width:30%;display:flex;flex-direction:column;justify-content:flex-end;color:#F5EFE0;">
+                <div style="font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#E8A94A;margin-bottom:10px;">Gastronomía</div>
+                <div style="font-family:'Fraunces',serif;font-size:30px;line-height:1.05;">De la tierra<br><em>a la mesa</em></div>
+                <div style="margin-top:14px;width:28px;height:2px;background:#8FB573;"></div>
+                <div style="margin-top:14px;font-family:'Inter',sans-serif;font-size:11px;line-height:1.6;color:#F5EFE0;opacity:.88;">Sabores del territorio, ingredientes vivos.</div>
+              </div>
+              <img src="/tropical-logo-claro.svg" alt="" style="position:absolute;right:18px;top:18px;width:64px;opacity:.9;">
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">05</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">De la Tierra a la Mesa</h3><a href="/plantillas/05-de-la-tierra-a-la-mesa.svg" download="05-de-la-tierra-a-la-mesa.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> gastronomía, productos, cosecha. <strong>Composición:</strong> foto close-up a la derecha + banda lateral tierra/café con texto. <strong>Ideal para:</strong> platos, café, frutas, huerta.</p>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:#6f8a63; overflow:hidden;">
+              <div style="position:absolute;inset:0;background:url('/fotos/sitio/tropical-mandarinas.webp') center/cover;"></div>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,61,43,0.08) 0%,rgba(31,61,43,0.45) 100%);"></div>
+              <div style="position:absolute;top:22px;right:22px;width:118px;height:118px;border-radius:999px;background:#8FB573;color:#1F3D2B;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);">
+                <div style="font-family:'Fraunces',serif;font-size:34px;line-height:1;font-weight:600;">30%</div>
+                <div style="font-family:'Inter',sans-serif;font-size:8px;letter-spacing:.08em;text-transform:uppercase;line-height:1.4;margin-top:6px;font-weight:700;">del territorio es bosque nativo</div>
+              </div>
+              <div style="position:absolute;left:22px;bottom:24px;right:22px;color:#F5EFE0;">
+                <div style="font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#F5EFE0;opacity:.9;margin-bottom:6px;">Sabiduría del territorio</div>
+                <div style="font-family:'Fraunces',serif;font-size:28px;line-height:1.1;">La naturaleza<br>tiene voz propia</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">06</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">Sabiduría del Territorio</h3><a href="/plantillas/06-sabiduria-del-territorio.svg" download="06-sabiduria-del-territorio.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> dato educativo, conservación, biodiversidad. <strong>Composición:</strong> foto naturaleza + sello circular hoja con dato + titular corto. <strong>Ideal para:</strong> fauna, flora, café, agua, sostenibilidad.</p>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:#7a8f72; overflow:hidden;">
+              <div style="position:absolute;inset:0;background:url('/fotos/sitio/tropical-gente.webp') center/cover; opacity:0.72;"></div>
+              <div style="position:absolute;inset:0;background:rgba(31,61,43,0.25);"></div>
+              <div style="position:absolute;left:22px;right:22px;bottom:22px;background:#F5EFE0;color:#2A241E;border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.12);">
+                <div style="font-family:'Inter',sans-serif;font-size:18px;color:#E8A94A;letter-spacing:2px;margin-bottom:8px;">★★★★★</div>
+                <div style="font-family:'Caveat',cursive;font-size:28px;line-height:1.15;color:#1F3D2B;">“Un lugar para volver a lo esencial y sentir la calma del bosque.”</div>
+                <div style="margin-top:12px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;color:#6B4423;text-transform:uppercase;letter-spacing:.1em;">Huésped · Tropical Biohostel</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">07</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">Voz del Huésped</h3><a href="/plantillas/07-voz-del-huesped.svg" download="07-voz-del-huesped.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> testimonio, reseña, experiencia real. <strong>Composición:</strong> foto ambiente humana + tarjeta crema flotante con cita en Caveat. <strong>Ideal para:</strong> confianza, comunidad, recuerdos.</p>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:#6f8a63; overflow:hidden;">
+              <div style="position:absolute;inset:0;background:url('/fotos/BioHostel2.webp') center/cover; opacity:0.78;"></div>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,61,43,0.15) 0%,rgba(31,61,43,0.72) 100%);"></div>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px;color:#F5EFE0;">
+                <div style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#E8A94A;margin-bottom:14px;">Reserva tu pausa</div>
+                <div style="font-family:'Fraunces',serif;font-size:42px;line-height:1.0;">Invitación<br><span style="font-style:italic;color:#8FB573;">al descanso</span></div>
+                <p style="font-family:'Inter',sans-serif;font-size:13px;line-height:1.7;color:#F5EFE0;opacity:.9;margin-top:16px;max-width:280px;">Desconéctate del ruido y vuelve a lo esencial en Nocaima.</p>
+                <div style="margin-top:20px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;padding:12px 20px;border-radius:999px;text-transform:uppercase;">Reserva por WhatsApp</div>
+                <div style="margin-top:10px;font-family:'Inter',sans-serif;font-size:11px;color:#F5EFE0;opacity:.85;">+57 320 907 9174</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">08</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">Invitación al Descanso</h3><a href="/plantillas/08-invitacion-al-descanso.svg" download="08-invitacion-al-descanso.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> promoción, reserva, llamado a la acción. <strong>Composición:</strong> foto inmersiva + overlay bosque + titular grande + CTA sol + contacto. <strong>Ideal para:</strong> campañas, stories con enlace, WhatsApp.</p>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:#9aa98a; overflow:hidden;">
+              <div style="position:absolute;inset:0;background:url('/fotos/sitio/tropical-flor.webp') center/cover;"></div>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.0) 60%,rgba(42,36,30,0.35) 100%);"></div>
+              <div style="position:absolute;top:18px;left:18px;background:rgba(245,239,224,0.88);padding:8px 10px;border-radius:8px;">
+                <img src="/tropical-logo.svg" alt="" style="width:58px;display:block;">
+              </div>
+              <div style="position:absolute;left:20px;bottom:18px;right:20px;display:flex;align-items:end;justify-content:space-between;gap:12px;">
+                <div style="font-family:'Caveat',cursive;font-size:24px;color:#F5EFE0;text-shadow:0 2px 10px rgba(0,0,0,0.25);">Pequeños detalles, gran vida</div>
+                <div style="font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#F5EFE0;opacity:.9;">Macro · Territorio</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">09</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">Detalle Sensorial</h3><a href="/plantillas/09-detalle-sensorial.svg" download="09-detalle-sensorial.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> fotografía macro, textura, flora/fauna. <strong>Composición:</strong> foto protagonista casi sin overlay + sello pequeño + pie manuscrito mínimo. <strong>Ideal para:</strong> flores, café, manos, agua, texturas.</p>
+          </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="reveal visible">
+          <div class="rounded-xl overflow-hidden shadow-sm" style="border:1px solid rgba(62,47,35,0.12);">
+            <div style="position:relative; aspect-ratio:4/5; background:#F5EFE0; overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:10px;">
+              <div style="font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#6B4423;text-align:center;">Memoria de raíz · proceso</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1;min-height:0;">
+                <div style="position:relative;border-radius:8px;overflow:hidden;background:#ccc;">
+                  <div style="position:absolute;inset:0;background:url('/fotos/sitio/tropical-cafe.webp') center/cover;"></div>
+                  <div style="position:absolute;left:8px;bottom:8px;background:#1F3D2B;color:#F5EFE0;font-size:9px;font-family:'Inter',sans-serif;font-weight:700;padding:4px 7px;border-radius:999px;">1. Origen</div>
+                </div>
+                <div style="position:relative;border-radius:8px;overflow:hidden;background:#ccc;">
+                  <div style="position:absolute;inset:0;background:url('/fotos/gastronomia/gastronomia-06.webp') center/cover;"></div>
+                  <div style="position:absolute;left:8px;bottom:8px;background:#6B4423;color:#F5EFE0;font-size:9px;font-family:'Inter',sans-serif;font-weight:700;padding:4px 7px;border-radius:999px;">2. Proceso</div>
+                </div>
+                <div style="position:relative;border-radius:8px;overflow:hidden;background:#ccc;">
+                  <div style="position:absolute;inset:0;background:url('/fotos/gastronomia/gastronomia-01.webp') center/cover;"></div>
+                  <div style="position:absolute;left:8px;bottom:8px;background:#E8A94A;color:#1F3D2B;font-size:9px;font-family:'Inter',sans-serif;font-weight:700;padding:4px 7px;border-radius:999px;">3. Encuentro</div>
+                </div>
+              </div>
+              <div style="background:#1F3D2B;color:#F5EFE0;border-radius:10px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <div>
+                  <div style="font-family:'Fraunces',serif;font-size:24px;line-height:1.1;">Del origen al encuentro</div>
+                  <div style="font-family:'Caveat',cursive;font-size:18px;color:#8FB573;margin-top:2px;">cada paso cuenta una historia</div>
+                </div>
+                <img src="/tropical-logo-claro.svg" alt="" style="width:70px;flex-shrink:0;">
+              </div>
+            </div>
+          </div>
+          <div class="pt-4">
+            <div class="flex items-center gap-3 mb-1"><span style="background:#1F3D2B;color:#F5EFE0;font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;">10</span><h3 class="font-display text-2xl text-bosque" style="margin:0;">Memoria de Raíz</h3><a href="/plantillas/10-memoria-de-raiz.svg" download="10-memoria-de-raiz.svg" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#E8A94A;color:#1F3D2B;font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;">Descargar SVG</a></div>
+            <p class="text-sm text-tierra/75 leading-relaxed"><strong>Uso:</strong> historia, proceso, antes/durante/después. <strong>Composición:</strong> secuencia de 2–3 fotos + etiquetas de paso + banda inferior bosque con cierre. <strong>Ideal para:</strong> café, cosecha, preparación, transformación.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-12 p-6 rounded-xl reveal visible" style="background:#fff; border:1px solid rgba(62,47,35,0.12);">
+        <h3 class="font-display text-2xl text-bosque mb-4">Reglas rápidas para aplicar las plantillas</h3>
+        <div class="p-4 rounded-lg mb-4" style="background:#1F3D2B;color:#F5EFE0;">
+          <strong style="color:#E8A94A;display:block;margin-bottom:6px;">Fuentes requeridas (instálalas antes de editar los SVG)</strong>
+          <div style="font-size:14px;line-height:1.8;color:#F5EFE0;opacity:.95;">
+            <span style="color:#8FB573;font-weight:700;">Fraunces</span> (títulos) · <span style="color:#8FB573;font-weight:700;">Inter</span> (texto/UI) · <span style="color:#8FB573;font-weight:700;">Caveat</span> (manuscrita).<br>
+            Descarga gratis en Google Fonts:
+            <a href="https://fonts.google.com/specimen/Fraunces" target="_blank" style="color:#E8A94A;text-decoration:underline;">Fraunces</a> ·
+            <a href="https://fonts.google.com/specimen/Inter" target="_blank" style="color:#E8A94A;text-decoration:underline;">Inter</a> ·
+            <a href="https://fonts.google.com/specimen/Caveat" target="_blank" style="color:#E8A94A;text-decoration:underline;">Caveat</a>.
+            Si no están instaladas, el editor las sustituirá por otra fuente (el diseño se verá diferente).
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4 text-sm text-tierra/80">
+          <div class="p-4 rounded-lg" style="background:#F5EFE0;"><strong class="text-bosque block mb-1">Foto real, luz natural</strong>Usa imágenes propias de la finca. Prioriza luz cálida de mañana/tarde y escenas vivas.</div>
+          <div class="p-4 rounded-lg" style="background:#F5EFE0;"><strong class="text-bosque block mb-1">Jerarquía clara</strong>Una sola idea por pieza: titular (Fraunces), apoyo (Inter), emoción (Caveat).</div>
+          <div class="p-4 rounded-lg" style="background:#F5EFE0;"><strong class="text-bosque block mb-1">Marca con respiro</strong>Logo pequeño, con margen. Nunca tapar el sujeto principal ni saturar con textos.</div>
         </div>
       </div>
     </div>
@@ -5070,5 +5399,27 @@
 })();
 </script>
 
+
+
+  <style>
+    .copy-val{cursor:pointer;border:none;background:transparent;padding:0;border-bottom:1px dashed rgba(107,68,35,.35);}
+    .copy-val:hover{color:#6B4423;}
+    .copy-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1F3D2B;color:#F5EFE0;padding:10px 14px;border-radius:999px;font-size:12px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .2s ease;}
+    .copy-toast.show{opacity:1;}
+  </style>
+  <div id="copyToast" class="copy-toast" aria-live="polite">Copiado</div>
+  <script>
+    function copyManualValue(text){
+      if(!text) return;
+      navigator.clipboard?.writeText(text).catch(()=>{});
+      const t=document.getElementById('copyToast'); if(!t) return;
+      t.textContent='Copiado: '+text; t.classList.add('show');
+      clearTimeout(window.__copyToastTimer); window.__copyToastTimer=setTimeout(()=>t.classList.remove('show'),1400);
+    }
+    document.addEventListener('click', function(e){
+      const btn = e.target.closest('[data-copy]');
+      if(btn){ e.preventDefault(); copyManualValue(btn.getAttribute('data-copy')); }
+    });
+  </script>
 </body>
 </html>

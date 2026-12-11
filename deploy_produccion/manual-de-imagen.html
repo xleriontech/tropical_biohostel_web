@@ -1166,7 +1166,7 @@
           </div>
           <div class="logo-card bg-carbon reveal" style="min-height: 200px;">
             <div class="text-center flex flex-col justify-center h-full gap-3">
-              <img src="/icons/icon-512.png" alt="Icono PWA Tropical Biohostel" class="w-20 h-auto mx-auto rounded-2xl" width="512" height="512">
+              <img src="/favicon.svg" alt="Emblema PWA Tropical Biohostel" class="w-20 h-auto mx-auto" width="1111" height="1101">
               <div class="text-xs text-crema">App · iconos PWA</div>
             </div>
           </div>
@@ -1184,6 +1184,7 @@
                 <th class="px-6 py-4">Contenido</th>
                 <th class="px-6 py-4">Dimensiones</th>
                 <th class="px-6 py-4 hidden md:table-cell">Uso</th>
+                <th class="px-6 py-4">Descarga</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-piedra">
@@ -1204,6 +1205,7 @@
                 <td class="px-6 py-4">Emblema aislado (isotipo)</td>
                 <td class="px-6 py-4">1111 × 1101</td>
                 <td class="px-6 py-4 hidden md:table-cell">Favicon, sellos, avatares, merchandising</td>
+                <td class="px-6 py-4"><a href="/favicon.svg" download="favicon.svg" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold text-bosque hover:bg-crema transition-colors" title="Descargar favicon.svg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar</a></td>
               </tr>
               <tr>
                 <td class="px-6 py-4 font-mono text-xs">/icons/icon-192 · 512 · maskable</td>
@@ -1233,11 +1235,11 @@
           <div class="mt-6 flex gap-8 text-sm">
             <div>
               <div class="text-cafe">Tamaño mínimo impreso</div>
-              <div class="font-display text-2xl text-bosque">20 mm</div>
+              <button type="button" class="copy-val font-display text-2xl text-bosque" data-copy="20 mm" title="Copiar">20 mm</button>
             </div>
             <div>
               <div class="text-cafe">Tamaño mínimo digital</div>
-              <div class="font-display text-2xl text-bosque">100 px</div>
+              <button type="button" class="copy-val font-display text-2xl text-bosque" data-copy="100 px" title="Copiar">100 px</button>
             </div>
           </div>
           <p class="text-xs text-carbon/60 mt-3">
@@ -1431,6 +1433,7 @@
           <div class="text-right text-sm text-carbon/60">
             <div>Serif moderna · Orgánica</div>
             <div>Pesos en uso: 300, 400, 600 · itálica</div>
+            <div class="mt-2"><a href="https://fonts.google.com/specimen/Fraunces" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold text-bosque hover:bg-crema transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar / ver en Google Fonts</a></div>
           </div>
         </div>
         <div class="font-display text-6xl text-bosque leading-none mb-4">Aa Bb Cc Dd Ee</div>
@@ -1452,6 +1455,7 @@
           <div class="text-right text-sm text-carbon/60">
             <div>Sans-serif humanista</div>
             <div>Pesos: 400, 500, 600</div>
+            <div class="mt-2"><a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold text-bosque hover:bg-crema transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar / ver en Google Fonts</a></div>
           </div>
         </div>
         <div class="text-6xl text-bosque leading-none mb-4">Aa Bb Cc Dd Ee</div>
@@ -1473,6 +1477,7 @@
           <div class="text-right text-sm text-carbon/60">
             <div>Manuscrita orgánica</div>
             <div>Uso limitado: citas, firmas · No se carga en el sitio web</div>
+            <div class="mt-2"><a href="https://fonts.google.com/specimen/Caveat" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold text-bosque hover:bg-crema transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar / ver en Google Fonts</a></div>
           </div>
         </div>
         <div class="font-hand text-6xl text-bosque leading-tight">
@@ -2015,15 +2020,16 @@
       <!-- Hashtags -->
       <div class="mt-12 reveal">
         <div class="text-cafe text-sm tracking-widest uppercase mb-6">Hashtags oficiales</div>
+        <p class="text-sm text-carbon/70 mb-4">Haz clic en un hashtag para copiarlo. Recomendado en minúsculas para consistencia.</p>
         <div class="flex flex-wrap gap-2">
-          <span class="px-4 py-2 bg-bosque text-crema rounded-full text-sm font-display">#TropicalBiohostel</span>
-          <span class="px-4 py-2 bg-cafe text-crema rounded-full text-sm font-display">#DondeElCafeComienza</span>
-          <span class="px-4 py-2 bg-sol text-bosque rounded-full text-sm font-display">#NocaimaSecreta</span>
-          <span class="px-4 py-2 bg-hoja text-bosque rounded-full text-sm font-display">#BiohostelColombia</span>
-          <span class="px-4 py-2 bg-piedra text-bosque rounded-full text-sm font-display">#TurismoSostenible</span>
-          <span class="px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra">#CundinamarcaNatural</span>
-          <span class="px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra">#ParcheEnElBosque</span>
-          <span class="px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra">#FogataYConversacion</span>
+          <button type="button" class="copy-val px-4 py-2 bg-bosque text-crema rounded-full text-sm font-display" data-copy="#tropicalbiohostel">#tropicalbiohostel</button>
+          <button type="button" class="copy-val px-4 py-2 bg-cafe text-crema rounded-full text-sm font-display" data-copy="#dondeelcafecomienza">#dondeelcafecomienza</button>
+          <button type="button" class="copy-val px-4 py-2 bg-sol text-bosque rounded-full text-sm font-display" data-copy="#nocaima">#nocaima</button>
+          <button type="button" class="copy-val px-4 py-2 bg-hoja text-bosque rounded-full text-sm font-display" data-copy="#biohostelcolombia">#biohostelcolombia</button>
+          <button type="button" class="copy-val px-4 py-2 bg-piedra text-bosque rounded-full text-sm font-display" data-copy="#turismosostenible">#turismosostenible</button>
+          <button type="button" class="copy-val px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra" data-copy="#cundinamarcanatural">#cundinamarcanatural</button>
+          <button type="button" class="copy-val px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra" data-copy="#parcheenelbosque">#parcheenelbosque</button>
+          <button type="button" class="copy-val px-4 py-2 bg-crema text-bosque rounded-full text-sm font-display border border-piedra" data-copy="#fogatayconversacion">#fogatayconversacion</button>
         </div>
       </div>
     </div>
@@ -3045,6 +3051,35 @@
         <div class="plan-chip"><strong class="text-bosque">3</strong> formatos · 1:1 · 4:5 · 9:16</div>
         <div class="plan-chip"><strong class="text-bosque">100%</strong> local · nada se sube a internet</div>
         <div class="plan-chip"><a href="#plan-instagram" style="color: inherit;">Ver el feed de referencia ↓</a></div>
+      </div>
+
+      <div class="reveal" style="margin: 18px 0 8px;">
+        <div style="background:#fff;border:1px solid var(--piedra);border-radius:14px;padding:20px;">
+          <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <div class="text-cafe text-xs tracking-widest uppercase">Prompt para agentes / IA</div>
+              <div class="font-display text-xl text-bosque mt-1">Identidad y uso de marca para redes sociales</div>
+            </div>
+            <button type="button" class="copy-val inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold text-bosque hover:bg-crema transition-colors" data-copy="Eres diseñador de contenido para Tropical Biohostel (Nocaima, Cundinamarca, Colombia). &#10;Marca: eco-hostel de naturaleza, bienestar y experiencias auténticas. Tono: cálido, cercano, natural, premium artesanal; nunca corporativo frío.&#10;Oferta: cabañas con baño privado, Cosmic Bungalow, gastronomía del territorio, rutas de café/cacao, bienestar (yoga, tai chi, chi kung), experiencias en naturaleza.&#10;Identidad visual:&#10;- Colores: Bosque #1F3D2B (principal), Café #6B4423, Sol #E8A94A (CTA/acento), Hoja #8FB573, Tierra #3E2F23, Crema #F5EFE0 (fondo), Piedra #D4C9B0.&#10;- Tipografías: Fraunces (titulares, serif elegante), Inter (cuerpo/UI), Caveat (acento manuscrito, uso limitado).&#10;- Estilo: natural, orgánico, luminoso, fotografía real de naturaleza/hospedaje/comida/experiencias; evitar stock genérico.&#10;Reglas:&#10;- No inventes precios, promociones, certificaciones, reseñas ni datos no confirmados.&#10;- Incluye CTA claro (reservar por WhatsApp/web) cuando aplique.&#10;- Adapta formato a la red (Instagram post 1:1, story/reel 9:16, carrusel 4:5) y objetivo (descubrimiento, reserva, confianza).&#10;- Usa hashtags en minúsculas y relevantes.&#10;- Antes de proponer piezas, revisa las tendencias/formatos vigentes de la red social objetivo y adapta la propuesta al momento actual." title="Copiar prompt">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copiar prompt
+            </button>
+          </div>
+          <p class="text-sm text-carbon/70" style="margin-bottom:10px;">Copia este prompt y úsalo en tu agente de IA para generar piezas coherentes con la marca. Pídele también que verifique usos/tendencias actuales de cada red social antes de crear.</p>
+          <pre style="white-space:pre-wrap;background:var(--crema);border:1px solid var(--piedra);border-radius:10px;padding:14px;font-size:12px;line-height:1.6;color:#3E2F23;margin:0;">Eres diseñador de contenido para Tropical Biohostel (Nocaima, Cundinamarca, Colombia). 
+Marca: eco-hostel de naturaleza, bienestar y experiencias auténticas. Tono: cálido, cercano, natural, premium artesanal; nunca corporativo frío.
+Oferta: cabañas con baño privado, Cosmic Bungalow, gastronomía del territorio, rutas de café/cacao, bienestar (yoga, tai chi, chi kung), experiencias en naturaleza.
+Identidad visual:
+- Colores: Bosque #1F3D2B (principal), Café #6B4423, Sol #E8A94A (CTA/acento), Hoja #8FB573, Tierra #3E2F23, Crema #F5EFE0 (fondo), Piedra #D4C9B0.
+- Tipografías: Fraunces (titulares, serif elegante), Inter (cuerpo/UI), Caveat (acento manuscrito, uso limitado).
+- Estilo: natural, orgánico, luminoso, fotografía real de naturaleza/hospedaje/comida/experiencias; evitar stock genérico.
+Reglas:
+- No inventes precios, promociones, certificaciones, reseñas ni datos no confirmados.
+- Incluye CTA claro (reservar por WhatsApp/web) cuando aplique.
+- Adapta formato a la red (Instagram post 1:1, story/reel 9:16, carrusel 4:5) y objetivo (descubrimiento, reserva, confianza).
+- Usa hashtags en minúsculas y relevantes.
+- Antes de proponer piezas, revisa las tendencias/formatos vigentes de la red social objetivo y adapta la propuesta al momento actual.</pre>
+        </div>
       </div>
       <div class="ig-header-tools reveal" id="igHeaderTools">
         <button class="ig-tool-btn" id="igViewMode" type="button" aria-pressed="false">👁 Modo vista</button>
@@ -5365,5 +5400,26 @@
 </script>
 
 
+
+  <style>
+    .copy-val{cursor:pointer;border:none;background:transparent;padding:0;border-bottom:1px dashed rgba(107,68,35,.35);}
+    .copy-val:hover{color:#6B4423;}
+    .copy-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1F3D2B;color:#F5EFE0;padding:10px 14px;border-radius:999px;font-size:12px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .2s ease;}
+    .copy-toast.show{opacity:1;}
+  </style>
+  <div id="copyToast" class="copy-toast" aria-live="polite">Copiado</div>
+  <script>
+    function copyManualValue(text){
+      if(!text) return;
+      navigator.clipboard?.writeText(text).catch(()=>{});
+      const t=document.getElementById('copyToast'); if(!t) return;
+      t.textContent='Copiado: '+text; t.classList.add('show');
+      clearTimeout(window.__copyToastTimer); window.__copyToastTimer=setTimeout(()=>t.classList.remove('show'),1400);
+    }
+    document.addEventListener('click', function(e){
+      const btn = e.target.closest('[data-copy]');
+      if(btn){ e.preventDefault(); copyManualValue(btn.getAttribute('data-copy')); }
+    });
+  </script>
 </body>
 </html>
